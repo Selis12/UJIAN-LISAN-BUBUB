@@ -1,0 +1,2818 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>OralMaster: Patofisiologi DM & Hiperglikemia</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            medBlue: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8' },
+            medGreen: { 50: '#ecfdf5', 100: '#d1fae5', 500: '#10b981', 600: '#059669' },
+            medPurple: { 50: '#f5f3ff', 100: '#ede9fe', 500: '#8b5cf6', 600: '#7c3aed' },
+            medPink: { 50: '#fdf2f8', 100: '#fce7f3', 500: '#ec4899', 600: '#db2777' },
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Pengaturan Dasar & Animasi Kustom */
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Animasi Transisi Halaman */
+    .page-enter {
+      animation: pageFadeSlide 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes pageFadeSlide {
+      from { opacity: 0; transform: translateY(14px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Animasi Stagger Kartu */
+    .stagger-item {
+      opacity: 0;
+      animation: staggerUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes staggerUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Animasi Maskot Idle (Mengambang & Berkedip) */
+    @keyframes floatMascot {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+    @keyframes floatGlucose {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(5px) scale(1.06); }
+    }
+    @keyframes blinkEyes {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+    .mascot-float { animation: floatMascot 3.2s ease-in-out infinite; }
+    .glucose-float { animation: floatGlucose 2.6s ease-in-out infinite; }
+    .mascot-eye { transform-origin: center; animation: blinkEyes 4s infinite; }
+
+    /* Efek Tap & Bounce */
+    .btn-bounce {
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    .btn-bounce:active {
+      transform: scale(0.95);
+    }
+
+    /* Efek Getar saat Jawaban Salah */
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .animate-shake {
+      animation: shakeError 0.4s ease-in-out;
+    }
+
+    /* Animasi Flip 3D Flashcard */
+    .perspective-1000 { perspective: 1000px; }
+    .preserve-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    /* Gelombang Mikrofon Aktif */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      70% { transform: scale(1.05); box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .mic-recording {
+      animation: pulseRing 1.4s infinite;
+    }
+
+    /* Animasi Kunci-Pintu Simulasi */
+    .key-move {
+      transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .door-panel {
+      transform-origin: left center;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .door-open {
+      transform: perspective(400px) rotateY(-65deg);
+    }
+    .door-jammed {
+      animation: shakeError 0.45s ease-in-out;
+    }
+
+    /* Scrollbar Rapi */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- Canvas Konfeti Global -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Toast / Notifikasi Melayang (Pengganti alert()) -->
+  <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-11/12 max-w-md pointer-events-none"></div>
+
+  <!-- Header Navigasi Atas -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800 px-4 py-2.5">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+      <!-- Logo & Tombol Kembali ke Beranda -->
+      <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group btn-bounce">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-500 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-base sm:text-lg bg-gradient-to-r from-blue-600 to-purple-600 dark:from-blue-400 dark:to-purple-400 bg-clip-text text-transparent block leading-tight">OralMaster</span>
+          <span class="text-[11px] text-slate-500 dark:text-slate-400 font-medium block">Patofisiologi & Gizi Klinik</span>
+        </div>
+      </button>
+
+      <!-- Kontrol Kanan: XP Mini, Kecepatan TTS, Mute, Dark Mode -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Lencana Level & XP -->
+        <button onclick="navigateTo('progress')" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/60 text-amber-700 dark:text-amber-300 text-xs font-bold btn-bounce" title="Lihat Progres & Level">
+          <span>⭐ Lv.<span id="header-level">1</span></span>
+          <span class="text-amber-400">•</span>
+          <span><span id="header-xp">0</span> XP</span>
+        </button>
+
+        <!-- Pengaturan Kecepatan TTS -->
+        <button onclick="cycleTtsRate()" id="btn-tts-rate" class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 btn-bounce" title="Kecepatan Suara Pembaca (TTS)">
+          🗣️ 1.0x
+        </button>
+
+        <!-- Tombol Mute/Unmute Efek Suara -->
+        <button onclick="toggleMute()" id="btn-mute" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 btn-bounce" title="Suara Efek (Mute/Unmute)">
+          <span id="mute-icon">🔊</span>
+        </button>
+
+        <!-- Toggle Dark Mode -->
+        <button onclick="toggleDarkMode()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 btn-bounce" title="Ubah Tema Terang/Gelap">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Kontainer Utama Aplikasi -->
+  <main id="app-container" class="flex-1 max-w-5xl w-full mx-auto px-4 py-5 pb-24 sm:pb-10">
+    <!-- Konten halaman dirender secara dinamis oleh JavaScript -->
+  </main>
+
+  <!-- Navigasi Bawah Khusus Mobile -->
+  <nav class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 flex justify-around items-center">
+    <button onclick="navigateTo('home')" data-nav="home" class="nav-btn flex flex-col items-center p-1.5 rounded-xl text-xs font-medium text-slate-500 dark:text-slate-400">
+      <span class="text-lg">🏠</span>
+      <span>Beranda</span>
+    </button>
+    <button onclick="navigateTo('learn')" data-nav="learn" class="nav-btn flex flex-col items-center p-1.5 rounded-xl text-xs font-medium text-slate-500 dark:text-slate-400">
+      <span class="text-lg">📚</span>
+      <span>Belajar</span>
+    </button>
+    <button onclick="navigateTo('oral')" data-nav="oral" class="nav-btn flex flex-col items-center p-1.5 rounded-xl text-xs font-bold text-blue-600 dark:text-blue-400">
+      <span class="text-lg">🎙️</span>
+      <span>Ujian Lisan</span>
+    </button>
+    <button onclick="navigateTo('flashcard')" data-nav="flashcard" class="nav-btn flex flex-col items-center p-1.5 rounded-xl text-xs font-medium text-slate-500 dark:text-slate-400">
+      <span class="text-lg">🗂️</span>
+      <span>Kartu</span>
+    </button>
+    <button onclick="navigateTo('progress')" data-nav="progress" class="nav-btn flex flex-col items-center p-1.5 rounded-xl text-xs font-medium text-slate-500 dark:text-slate-400">
+      <span class="text-lg">🏆</span>
+      <span>Progres</span>
+    </button>
+  </nav>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. BASIS DATA MATERI (100% AKURAT DARI 2 GAMBAR CATATAN)
+     * Semua konten di bawah ini diambil secara eksklusif dari:
+     * - Gambar 1: "Diabetes Mellitus Tipe 1, Tipe 2 & Gestasional"
+     * - Gambar 2: "Patofisiologi Hiperglikemia"
+     * Mudah diedit atau ditambah di kemudian hari.
+     * ============================================================================
+     */
+    const MATERI_DATA = {
+      // 15 Topik Pembelajaran Lengkap
+      topics: [
+        {
+          id: "pengertian-dm",
+          source: "Gambar 1: Diabetes Mellitus",
+          icon: "🩺",
+          color: "blue",
+          title: "Pengertian Diabetes Mellitus",
+          shortDesc: "Definisi DM, peran insulin dari sel β pankreas, serta 3 fungsi utama insulin.",
+          definition: "Diabetes Mellitus (DM) adalah penyakit metabolik kronis yang ditandai dengan meningkatnya kadar glukosa dalam darah akibat tubuh tidak mampu memproduksi insulin yang cukup atau tidak mampu menggunakan insulin secara efektif.",
+          points: [
+            "Insulin adalah hormon dari sel β pankreas yang membantu glukosa masuk ke sel tubuh untuk energi.",
+            "Fungsi insulin 1: Membantu glukosa masuk ke sel otot dan jaringan lemak.",
+            "Fungsi insulin 2: Membantu tubuh menggunakan glukosa sebagai energi.",
+            "Fungsi insulin 3: Mengendalikan kadar glukosa darah."
+          ],
+          analogy: "Bayangkan tubuh seperti kota yang butuh listrik (energi). Glukosa adalah bahan bakarnya, dan insulin adalah petugas dari sel β pankreas yang membuka gerbang pembangkit listrik (sel otot & jaringan lemak) agar bahan bakar bisa masuk dan dipakai."
+        },
+        {
+          id: "cara-kerja-insulin",
+          source: "Gambar 1: Diabetes Mellitus",
+          icon: "🔑",
+          color: "purple",
+          title: "Cara Kerja Insulin (Analogi)",
+          shortDesc: "Analogi glukosa = orang, insulin = kunci, dan sel tubuh = rumah tujuan.",
+          definition: "Jika insulin kurang atau respons tubuh terhadap insulin menurun, pengambilan glukosa oleh jaringan terganggu sehingga memicu hiperglikemia.",
+          points: [
+            "Glukosa = orang yang mau masuk rumah (berada di dalam darah).",
+            "Insulin = kunci pembuka pintu (diproduksi oleh pankreas).",
+            "Sel tubuh = rumah tujuan (terutama otot & jaringan lemak).",
+            "Catatan khusus: Otak tidak bergantung langsung pada insulin untuk mengambil glukosa."
+          ],
+          analogy: "Glukosa adalah tamu yang berdiri di depan pintu (di pembuluh darah), insulin adalah kunci pintu yang dibuat oleh pabrik pankreas, dan sel otot/lemak adalah rumahnya. Tanpa kunci yang berfungsi baik, tamu menumpuk di jalanan (darah)!",
+          interactiveType: "lock-and-key"
+        },
+        {
+          id: "dm-tipe-1",
+          source: "Gambar 1: Diabetes Mellitus",
+          icon: "🏭",
+          color: "pink",
+          title: "Diabetes Mellitus Tipe 1",
+          shortDesc: "Pabrik kuncinya rusak: serangan sistem imun pada sel β pankreas.",
+          definition: "DM Tipe 1 terjadi karena sistem imun menyerang sel β pankreas sehingga menyebabkan defisiensi insulin absolut (kekurangan insulin sangat berat akibat gagalnya produksi insulin).",
+          points: [
+            "Penyebab: Sistem imun menyerang sel β pankreas → defisiensi insulin absolut.",
+            "Kapan muncul: Sering pada anak/remaja, namun bisa terjadi pada semua usia.",
+            "Terapi utama: Insulin dari luar wajib diberikan untuk bertahan hidup.",
+            "Ringkasan alur: Sistem imun menyerang sel β pankreas → insulin sangat kurang → glukosa darah meningkat."
+          ],
+          analogy: "Analogi: 'Pabrik kuncinya rusak'. Pabrik pembuat kunci (sel β pankreas) diserang dan rusak, sehingga tidak ada kunci (insulin) yang diproduksi sama sekali. Akibatnya, kunci harus didatangkan dari luar tubuh."
+        },
+        {
+          id: "dm-tipe-2",
+          source: "Gambar 1: Diabetes Mellitus",
+          icon: "🚪",
+          color: "emerald",
+          title: "Diabetes Mellitus Tipe 2",
+          shortDesc: "Kunci ada, tapi pintu susah dibuka: resistensi insulin pada 3 jaringan.",
+          definition: "DM Tipe 2 diawali oleh resistensi insulin (jaringan tubuh kurang responsif terhadap insulin), diikuti peningkatan produksi insulin oleh pankreas (hiperinsulinemia), hingga akhirnya sel β kelelahan dan produksinya menurun sehingga terjadi hiperglikemia.",
+          points: [
+            "Mekanisme 4 tahap: (1) Resistensi insulin → (2) Pankreas meningkatkan produksi insulin (hiperinsulinemia) → (3) Sel β kelelahan sehingga produksi menurun → (4) Hasil akhir: hiperglikemia.",
+            "Resistensi pada Otot: Pengambilan glukosa berkurang → glukosa lebih banyak dalam darah.",
+            "Resistensi pada Hati: Produksi glukosa meningkat meski gula sudah tinggi → memperberat hiperglikemia.",
+            "Resistensi pada Jaringan Lemak: Lipolisis meningkat → FFA (asam lemak bebas) meningkat → memperburuk resistensi insulin.",
+            "Kesimpulan: Resistensi insulin pada otot, hati, dan jaringan lemak saling memperberat gangguan pengaturan glukosa hingga menyebabkan hiperglikemia."
+          ],
+          analogy: "Analogi: 'Kunci ada, tapi pintu susah dibuka'. Pabrik pankreas awalnya lembur membuat banyak kunci (hiperinsulinemia) untuk memaksa pintu terbuka, tapi lama-lama pabrik kelelahan dan rusak."
+        },
+        {
+          id: "dm-gestasional",
+          source: "Gambar 1: Diabetes Mellitus",
+          icon: "🤰",
+          color: "amber",
+          title: "Diabetes Mellitus Gestasional",
+          shortDesc: "Saat hamil, pintu makin susah dibuka akibat peningkatan hormon plasenta.",
+          definition: "DM Gestasional terjadi selama kehamilan ketika hormon plasenta meningkat dan memicu peningkatan resistensi insulin, sementara kompensasi pankreas untuk memproduksi lebih banyak insulin tidak mencukupi.",
+          points: [
+            "Pemicu: Kehamilan → hormon plasenta meningkat → resistensi insulin meningkat.",
+            "Kompensasi: Pankreas berusaha memproduksi lebih banyak insulin (insulin meningkat).",
+            "Jika kompensasi cukup: Gula darah tetap terkendali.",
+            "Jika kompensasi tidak cukup: Terjadi hiperglikemia → DM gestasional."
+          ],
+          analogy: "Analogi: 'Saat hamil, pintu makin susah dibuka'. Hormon plasenta membuat lubang kunci seret. Pankreas harus bekerja ekstra menghasilkan lebih banyak kunci; jika tidak sanggup memenuhi kebutuhan, gula darah pun naik."
+        },
+        {
+          id: "perbandingan-3-tipe",
+          source: "Gambar 1: Diabetes Mellitus",
+          icon: "📊",
+          color: "indigo",
+          title: "Perbandingan Ketiga Tipe DM",
+          shortDesc: "Tabel perbandingan penyebab, kondisi insulin, kondisi utama, dan penanganan.",
+          definition: "Ketiga tipe Diabetes Mellitus (Tipe 1, Tipe 2, dan Gestasional) sama-sama menghasilkan hiperglikemia, tetapi penyebab dan penanganannya berbeda.",
+          points: [
+            "Kunci utama membedakan ketiganya: (1) produksi insulin, (2) respons jaringan terhadap insulin, dan (3) kemampuan pankreas memenuhi kebutuhan insulin.",
+            "Tipe 1: Kekurangan insulin absolut, produksi sangat terganggu, wajib insulin.",
+            "Tipe 2: Awalnya insulin meningkat lalu tidak mencukupi, respons jaringan menurun, pengaturan gaya hidup & terapi sesuai kebutuhan.",
+            "Gestasional: Kebutuhan meningkat saat hamil tapi kompensasi kurang, pengaturan makan, aktivitas, pemantauan glukosa & terapi bila diperlukan."
+          ],
+          analogy: "Ketiganya berujung pada kemacetan glukosa di darah (hiperglikemia): Tipe 1 karena pabrik tutup, Tipe 2 karena pintu rumah macet & pabrik kelelahan, Gestasional karena beban sementara saat kehamilan melampaui kapasitas pabrik.",
+          interactiveType: "table-dm"
+        },
+        {
+          id: "hubungan-makanan-dm",
+          source: "Gambar 1: Diabetes Mellitus",
+          icon: "🥗",
+          color: "green",
+          title: "Hubungan Makanan & DM",
+          shortDesc: "Alur pencernaan karbohidrat hingga peran gizi dalam mengendalikan gula darah.",
+          definition: "Ketika karbohidrat dari makanan masuk, glukosa darah naik, pankreas mendeteksi dan melepaskan insulin agar glukosa masuk ke jaringan otot dan lemak. Pada diabetes, mekanisme ini terganggu karena produksi atau respons insulin bermasalah.",
+          points: [
+            "Alur normal setelah makan: Karbohidrat (makanan) → Glukosa Naik (darah) → Pankreas Deteksi → Insulin Naik (dilepaskan) → Glukosa masuk ke jaringan (otot & lemak).",
+            "Pada diabetes: Mekanisme ini terganggu akibat masalah produksi insulin atau respons jaringan terhadap insulin.",
+            "Peran Gizi 1: Mengatur jumlah dan jenis karbohidrat.",
+            "Peran Gizi 2: Memilih makanan bergizi seimbang.",
+            "Peran Gizi 3: Mengatur pola makan sesuai kondisi pasien."
+          ],
+          analogy: "Makanan berkarbohidrat ibarat kiriman paket ke kota. Tanpa pengaturan jumlah dan jadwal pengiriman yang baik (peran gizi), jalanan darah akan penuh sesak jika petugas insulin sedang bermasalah.",
+          interactiveType: "flow-animation"
+        },
+        {
+          id: "pengertian-hiperglikemia",
+          source: "Gambar 2: Patofisiologi Hiperglikemia",
+          icon: "📈",
+          color: "red",
+          title: "Pengertian Hiperglikemia vs DM",
+          shortDesc: "Definisi hiperglikemia dan perbedaannya dengan Diabetes Mellitus.",
+          definition: "Hiperglikemia adalah kondisi ketika kadar glukosa darah meningkat melebihi rentang normal akibat ketidakseimbangan produksi, penggunaan, dan penyimpanan glukosa. Tidak semua hiperglikemia berarti Diabetes Mellitus.",
+          points: [
+            "Mekanisme utama hiperglikemia: Resistensi/defisiensi insulin → penggunaan glukosa turun + produksi glukosa hati naik → glukosa darah naik.",
+            "Hiperglikemia adalah KONDISI kadar glukosa darah meningkat (dapat terjadi karena gangguan insulin, penyakit akut, obat tertentu, dll).",
+            "Diabetes Mellitus adalah PENYAKIT metabolik kronis jangka panjang dengan gangguan pengaturan glukosa (gangguan sekresi insulin, kerja insulin, atau keduanya).",
+            "Hubungan: Hiperglikemia dapat terjadi pada DM maupun kondisi lain, sedangkan pada DM hiperglikemia merupakan salah satu karakteristiknya."
+          ],
+          analogy: "Hiperglikemia itu seperti 'suhu ruangan yang sedang panas' (suatu kondisi yang bisa dipicu banyak hal sesaat), sedangkan DM adalah 'AC yang rusak permanen' (penyakit kronis yang membuat ruangan terus panas).",
+          interactiveType: "table-hyper"
+        },
+        {
+          id: "regulasi-normal",
+          source: "Gambar 2: Patofisiologi Hiperglikemia",
+          icon: "⚖️",
+          color: "teal",
+          title: "Regulasi Normal Glukosa Darah",
+          shortDesc: "Bagaimana tubuh menjaga glukosa darah kembali normal setelah makan.",
+          definition: "Insulin berperan mengatur agar kadar glukosa darah kembali ke rentang normal setelah makan melalui penggunaan dan penyimpanan glukosa di jaringan.",
+          points: [
+            "Tahap 1: Karbohidrat dikonsumsi.",
+            "Tahap 2: Dicerna menjadi glukosa dan diserap oleh usus.",
+            "Tahap 3: Pankreas mendeteksi kenaikan glukosa dan mengeluarkan insulin.",
+            "Tahap 4: Glukosa digunakan dan disimpan di otot, jaringan lemak, dan hati.",
+            "Tahap 5: Kadar glukosa darah turun kembali ke rentang normal."
+          ],
+          analogy: "Seperti sistem termostat otomatis: begitu makanan masuk dan menaikkan glukosa, pankreas menyalakan pendingin (insulin) untuk menyimpan kelebihan glukosa ke gudang otot, lemak, dan hati sampai suhu kembali normal."
+        },
+        {
+          id: "mekanisme-hiperglikemia",
+          source: "Gambar 2: Patofisiologi Hiperglikemia",
+          icon: "⚙️",
+          color: "orange",
+          title: "3 Mekanisme Terjadinya Hiperglikemia",
+          shortDesc: "Tiga jalur utama yang menyebabkan kadar glukosa darah melonjak.",
+          definition: "Tiga mekanisme utama terjadinya hiperglikemia adalah resistensi insulin, defisiensi insulin, dan peningkatan produksi glukosa oleh hati.",
+          points: [
+            "1. Resistensi Insulin: Sel tubuh kurang responsif terhadap insulin → pengambilan glukosa oleh sel menurun.",
+            "2. Defisiensi Insulin: Sekresi insulin dari pankreas tidak mencukupi → pemanfaatan glukosa menurun.",
+            "3. Produksi Glukosa Hati Meningkat: Terjadi peningkatan glukoneogenesis (pembentukan glukosa baru) dan peningkatan glikogenolisis (pemecahan glikogen).",
+            "Ketiga mekanisme ini menyebabkan glukosa menumpuk di darah → Hiperglikemia."
+          ],
+          analogy: "Bayangkan bak air (darah) yang meluap karena 3 hal bersamaan: saluran pembuangan ke sel mampet (resistensi insulin), keran pembuka rusak (defisiensi insulin), dan keran pengisi dari hati justru dibuka deras (glukoneogenesis & glikogenolisis meningkat)!"
+        },
+        {
+          id: "hiperglikemia-postprandial",
+          source: "Gambar 2: Patofisiologi Hiperglikemia",
+          icon: "🍽️",
+          color: "violet",
+          title: "Hiperglikemia Postprandial",
+          shortDesc: "Lonjakan glukosa setelah makan: perbandingan respons normal vs resistensi insulin.",
+          definition: "Postprandial berarti setelah makan. Hiperglikemia postprandial terjadi setelah makan dan dapat bertahan lebih lama jika respons insulin tidak efektif (resistensi insulin).",
+          points: [
+            "Respons Normal: (1) Makan → glukosa naik → (2) Insulin naik → (3) Glukosa masuk jaringan → (4) Glukosa darah turun kembali normal.",
+            "Pada Resistensi Insulin: (1) Glukosa darah naik setelah makan → (2) Insulin naik tetapi kurang efektif → (3) Pengambilan glukosa menurun → (4) Glukosa tetap tinggi lebih lama.",
+            "Pada grafik waktu: kurva resistensi insulin memuncak lebih tinggi dan turun jauh lebih lambat dibanding kurva normal."
+          ],
+          analogy: "Setelah jam makan siang, jalan raya (darah) ramai kendaraan (glukosa). Pada orang normal, polisi lalu lintas (insulin) sigap mengarahkan mobil masuk parkiran sehingga jalan cepat lengang. Pada resistensi insulin, arahan polisi diabaikan sehingga macet bertahan berjam-jam."
+        },
+        {
+          id: "karbohidrat-ig",
+          source: "Gambar 2: Patofisiologi Hiperglikemia",
+          icon: "🍞",
+          color: "amber",
+          title: "Karbohidrat & Indeks Glikemik (IG)",
+          shortDesc: "Faktor respons glukosa, pengertian IG, dan efek IG tinggi pada resistensi insulin.",
+          definition: "Indeks Glikemik (IG) menggambarkan seberapa cepat makanan berkarbohidrat meningkatkan glukosa darah dibandingkan makanan acuan. IG menunjukkan kecepatan respons glukosa, BUKAN jumlah total karbohidrat.",
+          points: [
+            "5 Faktor yang memengaruhi respons glukosa: (1) Jumlah & jenis karbohidrat, (2) Indeks Glikemik (IG), (3) Serat, lemak & protein, (4) Pengolahan & pengosongan lambung, (5) Aktivitas fisik & sensitivitas insulin.",
+            "Prinsip: Semakin cepat karbohidrat tersedia untuk absorpsi → semakin cepat kenaikan glukosa darah.",
+            "Peringatan penting: IG ≠ jumlah karbohidrat.",
+            "IG Tinggi mempercepat lonjakan glukosa dan respons insulin, namun jika disertai resistensi insulin, respons insulin tersebut menjadi tidak efektif sehingga glukosa tetap tinggi (glukosa persisten)."
+          ],
+          analogy: "Indeks Glikemik itu seperti kecepatan mobil (km/jam), sedangkan jumlah karbohidrat adalah jarak tempuhnya (km). Makanan IG tinggi seperti mobil balap yang langsung tancap gas menaikkan gula darah dalam sekejap!"
+        },
+        {
+          id: "gejala-hiperglikemia",
+          source: "Gambar 2: Patofisiologi Hiperglikemia",
+          icon: "🔍",
+          color: "rose",
+          title: "Gejala Hiperglikemia",
+          shortDesc: "Trias klasik (polifagia, poliuria, polidipsia) dan gejala penyerta lainnya.",
+          definition: "Gejala hiperglikemia dapat berbeda pada setiap orang, bahkan hiperglikemia juga bisa terjadi tanpa gejala.",
+          points: [
+            "Sering lapar (polifagia).",
+            "Sering buang air kecil (poliuria).",
+            "Sering haus (polidipsia).",
+            "Mudah lelah.",
+            "Penglihatan kabur.",
+            "Catatan klinis: Gejala bervariasi antar individu dan bisa tidak bergejala sama sekali."
+          ],
+          analogy: "Meski darah penuh gula, sel tubuh justru kelaparan karena gula tidak bisa masuk ke dalam sel (memicu polifagia & mudah lelah), sementara ginjal membuang kelebihan gula lewat urin (poliuria) yang membuat tubuh dehidrasi dan haus (polidipsia)."
+        },
+        {
+          id: "penanganan-hiperglikemia",
+          source: "Gambar 2: Patofisiologi Hiperglikemia",
+          icon: "🛡️",
+          color: "cyan",
+          title: "Penanganan & Tanda Bahaya",
+          shortDesc: "6 langkah penanganan hiperglikemia dan kewaspadaan tanda bahaya akut.",
+          definition: "Penanganan hiperglikemia harus komprehensif dan tidak boleh ditentukan hanya berdasarkan gejala atau satu hasil pemeriksaan saja.",
+          points: [
+            "1. Pemantauan glukosa darah secara berkala.",
+            "2. Pengaturan pola makan (jumlah karbohidrat, serat, dan porsi).",
+            "3. Aktivitas fisik yang sesuai kondisi pasien.",
+            "4. Penggunaan obat sesuai resep dokter.",
+            "5. Evaluasi penyebab lain (penyakit akut, obat-obatan, atau faktor pemicu lain).",
+            "6. Kenali tanda bahaya: muntah, nyeri perut, napas cepat/dalam, kebingungan, hingga penurunan kesadaran."
+          ],
+          analogy: "Mengelola hiperglikemia butuh dasbor lengkap (cek gula, atur makan, gerak fisik, obat, dan cek alarm bahaya), bukan cuma menebak dari perasaan tubuh saja."
+        },
+        {
+          id: "komplikasi-hiperglikemia",
+          source: "Gambar 2: Patofisiologi Hiperglikemia",
+          icon: "⚠️",
+          color: "red",
+          title: "Hiperglikemia Kronis & Komplikasi",
+          shortDesc: "Alur kerusakan pembuluh darah jangka panjang dan 4 komplikasi utama.",
+          definition: "Hiperglikemia kronis (peningkatan glukosa darah jangka panjang) memicu pembentukan produk glikasi dan stres oksidatif yang merusak pembuluh darah (vaskular) serta jaringan.",
+          points: [
+            "Alur patofisiologi: Glukosa darah meningkat jangka panjang → Pembentukan produk glikasi + stres oksidatif → Gangguan pembuluh darah & jaringan → Risiko komplikasi metabolik & vaskular.",
+            "Komplikasi 1: Retinopati (gangguan pada mata).",
+            "Komplikasi 2: Nefropati (gangguan pada ginjal).",
+            "Komplikasi 3: Neuropati (gangguan pada saraf).",
+            "Komplikasi 4: Penyakit kardiovaskular (dan komplikasi vaskular lainnya)."
+          ],
+          analogy: "Gula darah tinggi yang dibiarkan bertahun-tahun ibarat sirup kental yang mengalir terus di pipa halus (pembuluh darah vaskular). Lama-lama pipa menjadi rapuh dan berkarat (produk glikasi & stres oksidatif), merusak mata, ginjal, saraf, dan jantung.",
+          interactiveType: "flow-complication"
+        }
+      ],
+
+      // Tabel Perbandingan 3 Tipe DM (Gambar 1)
+      dmComparisonTable: [
+        {
+          aspect: "Penyebab utama",
+          type1: "Sistem imun menyerang sel β pankreas",
+          type2: "Resistensi insulin dan penurunan fungsi sel β",
+          gestational: "Resistensi insulin selama kehamilan",
+          note: "Tipe 1 bersifat autoimun, sedangkan Tipe 2 dan Gestasional berawal dari resistensi jaringan terhadap insulin."
+        },
+        {
+          aspect: "Kondisi insulin",
+          type1: "Kekurangan absolut",
+          type2: "Awalnya meningkat, kemudian tidak mencukupi",
+          gestational: "Kebutuhan meningkat, tetapi kompensasi kurang",
+          note: "Pada Tipe 2 terjadi fase hiperinsulinemia terlebih dahulu sebelum sel β kelelahan."
+        },
+        {
+          aspect: "Kondisi utama",
+          type1: "Produksi insulin sangat terganggu",
+          type2: "Respons jaringan terhadap insulin menurun",
+          gestational: "Gangguan pengaturan glukosa saat hamil",
+          note: "Pemicu pada kehamilan berasal dari peningkatan hormon plasenta."
+        },
+        {
+          aspect: "Penanganan utama",
+          type1: "Insulin wajib",
+          type2: "Pengaturan gaya hidup & terapi sesuai kebutuhan",
+          gestational: "Pengaturan makan, aktivitas, pemantauan glukosa & terapi bila diperlukan",
+          note: "Ketiga tipe menghasilkan hiperglikemia, tetapi penyebab dan penanganannya berbeda."
+        }
+      ],
+
+      // Tabel Perbandingan Hiperglikemia vs DM (Gambar 2)
+      hyperVsDmTable: [
+        {
+          aspect: "Pengertian",
+          hyper: "Kondisi kadar glukosa darah meningkat",
+          dm: "Penyakit metabolik kronis dengan gangguan pengaturan glukosa"
+        },
+        {
+          aspect: "Sifat",
+          hyper: "Kondisi (dapat terjadi karena berbagai penyebab)",
+          dm: "Penyakit jangka panjang"
+        },
+        {
+          aspect: "Penyebab",
+          hyper: "Gangguan insulin, penyakit akut, obat tertentu, dll",
+          dm: "Gangguan sekresi insulin, kerja insulin, atau keduanya"
+        },
+        {
+          aspect: "Hubungan",
+          hyper: "Dapat terjadi pada DM maupun kondisi lain",
+          dm: "Hiperglikemia adalah salah satu karakteristiknya"
+        }
+      ],
+
+      // Kamus Istilah Lengkap (Gambar 1 & Gambar 2)
+      glossary: [
+        { term: "Insulin", category: "Gambar 1 & 2", def: "Hormon yang dihasilkan oleh sel β pankreas untuk membantu glukosa masuk ke jaringan tertentu (otot dan jaringan lemak) sebagai energi serta mengendalikan kadar glukosa darah." },
+        { term: "Sel β pankreas", category: "Gambar 1", def: "Sel di dalam pankreas yang berfungsi menghasilkan dan melepaskan hormon insulin." },
+        { term: "Hiperglikemia", category: "Gambar 1 & 2", def: "Kondisi ketika kadar glukosa darah meningkat melebihi rentang normal akibat ketidakseimbangan produksi, penggunaan, dan penyimpanan glukosa." },
+        { term: "Resistensi insulin", category: "Gambar 1 & 2", def: "Kondisi ketika respons sel atau jaringan tubuh (otot, hati, jaringan lemak) terhadap insulin menurun sehingga pengambilan glukosa terganggu." },
+        { term: "Hiperinsulinemia", category: "Gambar 1", def: "Kadar insulin dalam darah yang meningkat, misalnya saat pankreas meningkatkan produksi insulin untuk mengompensasi resistensi insulin." },
+        { term: "Lipolisis", category: "Gambar 1", def: "Proses pemecahan lemak di jaringan lemak yang meningkat pada kondisi resistensi insulin." },
+        { term: "FFA (Free Fatty Acids)", category: "Gambar 1", def: "Asam lemak bebas yang dilepaskan akibat peningkatan lipolisis; peningkatan FFA memperburuk resistensi insulin." },
+        { term: "Defisiensi insulin absolut", category: "Gambar 1", def: "Kekurangan insulin yang sangat berat akibat gagalnya produksi insulin (khas pada DM Tipe 1)." },
+        { term: "Kompensasi pankreas", category: "Gambar 1", def: "Upaya pankreas meningkatkan produksi insulin untuk memenuhi kebutuhan tubuh (misalnya saat resistensi insulin atau kehamilan)." },
+        { term: "Glukoneogenesis", category: "Gambar 2", def: "Proses pembentukan glukosa baru di hati yang meningkat pada kondisi hiperglikemia." },
+        { term: "Glikogenolisis", category: "Gambar 2", def: "Proses pemecahan glikogen menjadi glukosa di hati yang turut meningkatkan kadar glukosa darah." },
+        { term: "Postprandial", category: "Gambar 2", def: "Kondisi atau waktu setelah makan. Hiperglikemia postprandial dapat bertahan lebih lama jika respons insulin tidak efektif." },
+        { term: "Indeks Glikemik (IG)", category: "Gambar 2", def: "Ukuran yang menggambarkan seberapa cepat makanan berkarbohidrat meningkatkan glukosa darah dibandingkan makanan acuan (bukan jumlah total karbohidrat)." },
+        { term: "Hiperglikemia kronis", category: "Gambar 2", def: "Peningkatan kadar glukosa darah yang berlangsung dalam jangka waktu lama, memicu produk glikasi dan stres oksidatif." },
+        { term: "Vaskular", category: "Gambar 2", def: "Segala sesuatu yang berkaitan dengan pembuluh darah; terganggu pada hiperglikemia kronis." },
+        { term: "Polifagia", category: "Gambar 2", def: "Gejala sering merasa lapar pada kondisi hiperglikemia." },
+        { term: "Poliuria", category: "Gambar 2", def: "Gejala sering buang air kecil pada kondisi hiperglikemia." },
+        { term: "Polidipsia", category: "Gambar 2", def: "Gejala sering merasa haus pada kondisi hiperglikemia." },
+        { term: "Retinopati", category: "Gambar 2", def: "Komplikasi vaskular/jaringan akibat hiperglikemia kronis yang menyerang mata." },
+        { term: "Nefropati", category: "Gambar 2", def: "Komplikasi akibat hiperglikemia kronis yang menyerang organ ginjal." },
+        { term: "Neuropati", category: "Gambar 2", def: "Komplikasi akibat hiperglikemia kronis yang menyerang sistem saraf." }
+      ],
+
+      // Bank Flashcard 3D
+      flashcards: [
+        { id: "fc1", cat: "DM", q: "Apa definisi Diabetes Mellitus (DM)?", a: "Penyakit metabolik kronis yang ditandai meningkatnya kadar glukosa darah akibat tubuh tidak mampu memproduksi insulin cukup atau tidak mampu menggunakannya secara efektif." },
+        { id: "fc2", cat: "DM", q: "Jelaskan analogi cara kerja insulin pada sel tubuh!", a: "Glukosa = orang yang mau masuk rumah (di darah); Insulin = kunci pembuka pintu (dari pankreas); Sel tubuh = rumah tujuan (otot & jaringan lemak)." },
+        { id: "fc3", cat: "DM", q: "Apakah otak membutuhkan insulin untuk mengambil glukosa?", a: "Tidak. Otak tidak bergantung langsung pada insulin untuk mengambil glukosa." },
+        { id: "fc4", cat: "DM", q: "Mengapa DM Tipe 1 disebut 'Pabrik kuncinya rusak'?", a: "Karena sistem imun menyerang sel β pankreas sehingga terjadi defisiensi insulin absolut, dan pasien wajib mendapat insulin dari luar." },
+        { id: "fc5", cat: "DM", q: "Sebutkan 4 tahap mekanisme DM Tipe 2!", a: "1) Resistensi insulin → 2) Pankreas tingkatkan produksi insulin (hiperinsulinemia) → 3) Sel β kelelahan & produksi turun → 4) Hiperglikemia." },
+        { id: "fc6", cat: "DM", q: "Bagaimana dampak resistensi insulin pada jaringan lemak?", a: "Lipolisis meningkat → FFA (asam lemak bebas) meningkat → memperburuk resistensi insulin." },
+        { id: "fc7", cat: "DM", q: "Apa pemicu utama DM Gestasional?", a: "Hormon plasenta meningkat saat hamil → resistensi insulin meningkat → jika kompensasi pankreas tidak cukup, terjadi hiperglikemia (DM gestasional)." },
+        { id: "fc8", cat: "Hiperglikemia", q: "Apa perbedaan mendasar antara Hiperglikemia dan Diabetes Mellitus?", a: "Hiperglikemia adalah KONDISI meningkatnya kadar glukosa darah (bisa karena penyakit akut/obat), sedangkan DM adalah PENYAKIT metabolik kronis jangka panjang. Tidak semua hiperglikemia berarti DM." },
+        { id: "fc9", cat: "Hiperglikemia", q: "Sebutkan 3 mekanisme utama terjadinya hiperglikemia!", a: "1) Resistensi insulin (pengambilan glukosa turun), 2) Defisiensi insulin (pemanfaatan turun), 3) Produksi glukosa hati meningkat (glukoneogenesis & glikogenolisis naik)." },
+        { id: "fc10", cat: "Hiperglikemia", q: "Apa beda Glukoneogenesis dan Glikogenolisis?", a: "Glukoneogenesis adalah pembentukan glukosa baru, sedangkan Glikogenolisis adalah pemecahan glikogen (keduanya meningkatkan produksi glukosa hati)." },
+        { id: "fc11", cat: "Hiperglikemia", q: "Apa itu Indeks Glikemik (IG) dan apa perbedaannya dengan jumlah karbohidrat?", a: "IG adalah kecepatan makanan berkarbohidrat meningkatkan glukosa darah dibanding makanan acuan. IG menunjukkan kecepatan respons glukosa, BUKAN jumlah total karbohidrat." },
+        { id: "fc12", cat: "Hiperglikemia", q: "Sebutkan 5 gejala hiperglikemia!", a: "Sering lapar (polifagia), sering buang air kecil (poliuria), sering haus (polidipsia), mudah lelah, dan penglihatan kabur (bisa juga tanpa gejala)." },
+        { id: "fc13", cat: "Hiperglikemia", q: "Sebutkan tanda bahaya akut pada hiperglikemia!", a: "Muntah, nyeri perut, napas cepat/dalam, kebingungan, dan penurunan kesadaran." },
+        { id: "fc14", cat: "Hiperglikemia", q: "Bagaimana alur hiperglikemia kronis menyebabkan komplikasi?", a: "Glukosa tinggi jangka panjang → pembentukan produk glikasi + stres oksidatif → gangguan pembuluh darah & jaringan → retinopati, nefropati, neuropati, penyakit kardiovaskular." }
+      ],
+
+      // Bank Soal Simulasi Ujian Lisan (Gaya Dosen Penguji Patofisiologi/Gizi Klinik)
+      oralQuestions: [
+        {
+          id: "oq1",
+          topicId: "perbandingan-3-tipe",
+          category: "Diabetes Mellitus",
+          question: "Coba jelaskan secara sistematis, apa perbedaan mendasar antara DM Tipe 1 dan DM Tipe 2 dilihat dari penyebab, kondisi insulin, dan penanganannya?",
+          keywords: [
+            { word: "sistem imun", label: "Sistem imun menyerang sel β" },
+            { word: "absolut", label: "Defisiensi insulin absolut" },
+            { word: "resistensi", label: "Resistensi insulin" },
+            { word: "hiperinsulinemia", label: "Insulin awalnya meningkat / kelelahan sel β" },
+            { word: "insulin wajib", label: "Terapi insulin wajib (Tipe 1)" },
+            { word: "gaya hidup", label: "Pengaturan gaya hidup (Tipe 2)" }
+          ],
+          hints: [
+            "Hint 1: Bandingkan kondisi pabrik pembuat insulinnya! Pada Tipe 1 pabriknya diserang siapa? Pada Tipe 2 pintunya kenapa?",
+            "Hint 2: Sebutkan istilah 'defisiensi insulin absolut' dan terapi wajib insulin untuk Tipe 1, serta 'resistensi insulin', fase peningkatan insulin/kelelahan sel β, dan pengaturan gaya hidup untuk Tipe 2."
+          ],
+          idealAnswer: "Pada DM Tipe 1, penyebab utamanya adalah sistem imun menyerang sel β pankreas sehingga terjadi kekurangan (defisiensi) insulin absolut dan produksi sangat terganggu; penanganannya wajib menggunakan insulin dari luar. Sedangkan pada DM Tipe 2, penyebabnya adalah resistensi insulin dan penurunan fungsi sel β; kadar insulin awalnya meningkat (hiperinsulinemia) untuk kompensasi, lalu sel β kelelahan sehingga tidak mencukupi, dan penanganannya berupa pengaturan gaya hidup serta terapi sesuai kebutuhan.",
+          followUpQuestion: "Pertanyaan Jebakan Dosen: Kalau begitu, apakah pada DM Tipe 2 kadar insulinnya selalu rendah sejak awal penyakit?",
+          followUpAnswer: "Tidak, Dok/Bu. Pada DM Tipe 2, kadar insulin awalnya justru meningkat (hiperinsulinemia) karena pankreas berusaha mengompensasi resistensi insulin. Baru setelah sel β kelelahan, produksi insulinnya menurun sehingga tidak mencukupi."
+        },
+        {
+          id: "oq2",
+          topicId: "dm-tipe-2",
+          category: "Diabetes Mellitus",
+          question: "Mengapa pada kondisi resistensi insulin kadar glukosa darah tetap tinggi, padahal pankreas sudah memproduksi banyak insulin? Jelaskan dampaknya pada 3 jaringan!",
+          keywords: [
+            { word: "kurang responsif", label: "Jaringan kurang responsif" },
+            { word: "otot", label: "Otot (pengambilan glukosa turun)" },
+            { word: "hati", label: "Hati (produksi glukosa naik)" },
+            { word: "lemak", label: "Jaringan lemak" },
+            { word: "lipolisis", label: "Lipolisis meningkat" },
+            { word: "ffa", label: "FFA / asam lemak bebas naik" }
+          ],
+          hints: [
+            "Hint 1: Ingat analogi 'kunci ada, tapi pintu susah dibuka'. Sebutkan 3 jaringan targetnya: otot, hati, dan jaringan lemak.",
+            "Hint 2: Jelaskan bahwa di otot pengambilan glukosa turun, di hati produksi glukosa justru naik, dan di lemak terjadi lipolisis yang menaikkan FFA sehingga memperburuk resistensi."
+          ],
+          idealAnswer: "Karena jaringan tubuh kurang responsif terhadap insulin ('kunci ada, tapi pintu susah dibuka'). Pada 3 jaringan terjadi gangguan yang saling memperberat: (1) Otot: pengambilan glukosa berkurang sehingga glukosa menumpuk di darah; (2) Hati: produksi glukosa justru meningkat meski gula sudah tinggi; (3) Jaringan lemak: lipolisis meningkat sehingga FFA (asam lemak bebas) naik dan semakin memperburuk resistensi insulin.",
+          followUpQuestion: "Pertanyaan Lanjutan: Apa hubungan langsung antara peningkatan FFA di jaringan lemak dengan kondisi gula darah pasien?",
+          followUpAnswer: "Peningkatan lipolisis menghasilkan lebih banyak FFA (Free Fatty Acids / asam lemak bebas), dan tingginya FFA ini secara langsung memperburuk resistensi insulin sehingga pengambilan glukosa makin terhambat."
+        },
+        {
+          id: "oq3",
+          topicId: "pengertian-hiperglikemia",
+          category: "Hiperglikemia",
+          question: "Mahasiswa sering menyamakan hiperglikemia dengan diabetes mellitus. Coba jelaskan apa bedanya hiperglikemia dan diabetes mellitus!",
+          keywords: [
+            { word: "kondisi", label: "Hiperglikemia = kondisi" },
+            { word: "penyakit", label: "DM = penyakit metabolik kronis" },
+            { word: "jangka panjang", label: "DM bersifat jangka panjang" },
+            { word: "akut", label: "Penyakit akut / obat tertentu" },
+            { word: "tidak semua", label: "Tidak semua hiperglikemia berarti DM" }
+          ],
+          hints: [
+            "Hint 1: Bedakan dari sifatnya: mana yang merupakan 'kondisi' sesaat/berbagai penyebab, dan mana yang merupakan 'penyakit metabolik kronis'?",
+            "Hint 2: Sebutkan contoh penyebab hiperglikemia selain DM (penyakit akut, obat tertentu) dan tekankan kesimpulan: 'Tidak semua hiperglikemia berarti DM'."
+          ],
+          idealAnswer: "Hiperglikemia adalah KONDISI meningkatnya kadar glukosa darah di atas normal yang dapat terjadi karena berbagai penyebab seperti gangguan insulin, penyakit akut, atau obat tertentu. Sedangkan Diabetes Mellitus (DM) adalah PENYAKIT metabolik kronis jangka panjang dengan gangguan pengaturan glukosa (gangguan sekresi insulin, kerja insulin, atau keduanya). Jadi, hiperglikemia adalah salah satu karakteristik DM, tetapi tidak semua hiperglikemia berarti DM.",
+          followUpQuestion: "Pertanyaan Jebakan Dosen: Jika seseorang sedang sakit infeksi akut atau minum obat tertentu lalu gula darahnya tinggi sekali saat dicek, apakah langsung kita vonis DM?",
+          followUpAnswer: "Tidak boleh langsung divonis DM. Karena hiperglikemia bisa dipicu oleh kondisi lain seperti penyakit akut atau obat tertentu, dan dalam penanganan hiperglikemia juga ditegaskan agar tidak menentukan penanganan hanya dari satu hasil pemeriksaan atau gejala saja."
+        },
+        {
+          id: "oq4",
+          topicId: "mekanisme-hiperglikemia",
+          category: "Hiperglikemia",
+          question: "Jelaskan 3 mekanisme utama terjadinya hiperglikemia beserta proses metabolik yang terjadi di hati!",
+          keywords: [
+            { word: "resistensi", label: "1. Resistensi insulin" },
+            { word: "defisiensi", label: "2. Defisiensi insulin" },
+            { word: "hati", label: "3. Produksi glukosa hati naik" },
+            { word: "glukoneogenesis", label: "Glukoneogenesis meningkat" },
+            { word: "glikogenolisis", label: "Glikogenolisis meningkat" }
+          ],
+          hints: [
+            "Hint 1: Ada 3 mekanisme besar: masalah respons sel, masalah jumlah sekresi insulin, dan masalah pabrik glukosa di hati.",
+            "Hint 2: Sebutkan 1) Resistensi insulin, 2) Defisiensi insulin, dan 3) Peningkatan produksi glukosa hati melalui glukoneogenesis dan glikogenolisis."
+          ],
+          idealAnswer: "Tiga mekanisme utama terjadinya hiperglikemia adalah: (1) Resistensi insulin, yaitu sel kurang responsif sehingga pengambilan glukosa menurun; (2) Defisiensi insulin, yaitu sekresi insulin tidak mencukupi sehingga pemanfaatan glukosa menurun; dan (3) Produksi glukosa hati meningkat akibat peningkatan glukoneogenesis (pembentukan glukosa baru) serta peningkatan glikogenolisis (pemecahan glikogen).",
+          followUpQuestion: "Pertanyaan Lanjutan: Coba bedakan istilah glukoneogenesis dan glikogenolisis dengan singkat dan tepat!",
+          followUpAnswer: "Glukoneogenesis adalah pembentukan glukosa baru, sedangkan glikogenolisis adalah pemecahan glikogen menjadi glukosa. Keduanya terjadi di hati dan meningkatkan kadar glukosa darah."
+        },
+        {
+          id: "oq5",
+          topicId: "karbohidrat-ig",
+          category: "Gizi Klinik",
+          question: "Dari sudut pandang Gizi Klinik, mengapa makanan dengan Indeks Glikemik (IG) tinggi dapat memperburuk hiperglikemia postprandial, terutama pada pasien dengan resistensi insulin?",
+          keywords: [
+            { word: "cepat", label: "Menaikkan glukosa lebih cepat" },
+            { word: "setelah makan", label: "Postprandial (setelah makan)" },
+            { word: "insulin", label: "Mempercepat respons insulin" },
+            { word: "tidak efektif", label: "Insulin tidak efektif pada resistensi" },
+            { word: "persisten", label: "Glukosa tetap tinggi / persisten" }
+          ],
+          hints: [
+            "Hint 1: Jelaskan dulu apa arti Indeks Glikemik tinggi (seberapa cepat menaikkan glukosa darah setelah makan/postprandial).",
+            "Hint 2: Hubungkan bahwa IG tinggi memicu lonjakan glukosa dan respons insulin yang cepat, namun karena ada resistensi insulin, insulin menjadi tidak efektif sehingga glukosa tetap tinggi lebih lama."
+          ],
+          idealAnswer: "Indeks Glikemik (IG) menggambarkan seberapa cepat makanan berkarbohidrat meningkatkan glukosa darah. Makanan ber-IG tinggi membuat karbohidrat cepat tersedia untuk absorpsi sehingga glukosa darah postprandial (setelah makan) naik lebih cepat dan memacu respons insulin cepat. Namun pada kondisi resistensi insulin, kerja insulin tersebut tidak efektif sehingga pengambilan glukosa terhambat dan glukosa darah tetap tinggi lebih lama (glukosa persisten).",
+          followUpQuestion: "Pertanyaan Jebakan Dosen: Apakah makanan dengan Indeks Glikemik rendah pasti mengandung jumlah karbohidrat yang sedikit?",
+          followUpAnswer: "Tidak, Dok/Bu. Indeks Glikemik (IG) tidak sama dengan jumlah karbohidrat. IG hanya menunjukkan kecepatan respons peningkatan glukosa darah, bukan jumlah total karbohidrat dalam makanan tersebut."
+        },
+        {
+          id: "oq6",
+          topicId: "dm-gestasional",
+          category: "Diabetes Mellitus",
+          question: "Jelaskan patofisiologi terjadinya Diabetes Mellitus Gestasional pada ibu hamil! Mengapa tidak semua ibu hamil mengalami DM Gestasional?",
+          keywords: [
+            { word: "plasenta", label: "Hormon plasenta meningkat" },
+            { word: "resistensi", label: "Resistensi insulin meningkat" },
+            { word: "kompensasi", label: "Kompensasi pankreas" },
+            { word: "cukup", label: "Kompensasi cukup vs tidak cukup" }
+          ],
+          hints: [
+            "Hint 1: Hormon apa yang meningkat selama kehamilan dan memengaruhi kerja insulin?",
+            "Hint 2: Jelaskan peran hormon plasenta yang menaikkan resistensi insulin, serta bagaimana 'kompensasi pankreas' menentukan apakah gula terkendali atau menjadi DM gestasional."
+          ],
+          idealAnswer: "Selama kehamilan, hormon plasenta meningkat sehingga memicu peningkatan resistensi insulin ('saat hamil, pintu makin susah dibuka'). Sebagai respons, pankreas melakukan kompensasi dengan berusaha memproduksi lebih banyak insulin. Jika kompensasi pankreas cukup, gula darah ibu tetap terkendali. Namun jika kompensasi pankreas tidak cukup memenuhi kebutuhan, terjadilah hiperglikemia yang disebut DM Gestasional.",
+          followUpQuestion: "Pertanyaan Lanjutan: Bagaimana prinsip penanganan utama pada pasien DM Gestasional sesuai materi?",
+          followUpAnswer: "Penanganan utamanya meliputi pengaturan makan, aktivitas fisik, pemantauan glukosa darah, serta pemberian terapi bila diperlukan."
+        },
+        {
+          id: "oq7",
+          topicId: "komplikasi-hiperglikemia",
+          category: "Hiperglikemia",
+          question: "Bagaimana hiperglikemia kronis bisa merusak organ tubuh dalam jangka panjang? Sebutkan mekanisme selulernya dan 4 komplikasinya!",
+          keywords: [
+            { word: "glikasi", label: "Produk glikasi" },
+            { word: "stres oksidatif", label: "Stres oksidatif" },
+            { word: "pembuluh darah", label: "Gangguan pembuluh darah / vaskular" },
+            { word: "retinopati", label: "Retinopati (mata)" },
+            { word: "nefropati", label: "Nefropati (ginjal)" },
+            { word: "neuropati", label: "Neuropati (saraf)" },
+            { word: "kardiovaskular", label: "Penyakit kardiovaskular" }
+          ],
+          hints: [
+            "Hint 1: Ketika glukosa tinggi berlangsung lama, terbentuk dua hal yang merusak pembuluh darah: produk ... dan stres ...",
+            "Hint 2: Sebutkan pembentukan produk glikasi + stres oksidatif → gangguan pembuluh darah & jaringan → retinopati, nefropati, neuropati, dan penyakit kardiovaskular."
+          ],
+          idealAnswer: "Pada hiperglikemia kronis (glukosa darah meningkat jangka panjang), terjadi pembentukan produk glikasi dan stres oksidatif. Hal ini menimbulkan gangguan pada pembuluh darah (vaskular) dan jaringan, sehingga meningkatkan risiko komplikasi metabolik dan vaskular seperti retinopati (mata), nefropati (ginjal), neuropati (saraf), serta penyakit kardiovaskular.",
+          followUpQuestion: "Pertanyaan Lanjutan: Sebutkan tanda bahaya akut hiperglikemia yang wajib segera dikenali pada pasien!",
+          followUpAnswer: "Tanda bahayanya meliputi muntah, nyeri perut, napas cepat atau dalam, kebingungan, hingga penurunan kesadaran."
+        },
+        {
+          id: "oq8",
+          topicId: "cara-kerja-insulin",
+          category: "Diabetes Mellitus",
+          question: "Jelaskan mekanisme regulasi normal glukosa darah setelah kita mengonsumsi makanan berkarbohidrat hingga glukosa kembali normal!",
+          keywords: [
+            { word: "dicerna", label: "Karbohidrat dicerna jadi glukosa" },
+            { word: "usus", label: "Diserap usus" },
+            { word: "pankreas", label: "Pankreas mengeluarkan insulin" },
+            { word: "otot", label: "Disimpan/digunakan di otot, lemak, hati" },
+            { word: "normal", label: "Glukosa darah kembali normal" }
+          ],
+          hints: [
+            "Hint 1: Urutkan perjalanannya mulai dari makanan masuk ke saluran cerna, diserap usus, dideteksi pankreas, hingga disimpan di 3 tempat.",
+            "Hint 2: Karbohidrat dikonsumsi → dicerna jadi glukosa (diserap usus) → pankreas keluarkan insulin → glukosa digunakan & disimpan di otot, lemak, dan hati → glukosa kembali normal."
+          ],
+          idealAnswer: "Saat karbohidrat dikonsumsi, makanan dicerna menjadi glukosa dan diserap oleh usus sehingga glukosa darah naik. Pankreas mendeteksi kenaikan ini dan mengeluarkan hormon insulin. Insulin membantu glukosa masuk untuk digunakan sebagai energi dan disimpan di otot, jaringan lemak, serta hati, sehingga kadar glukosa darah kembali ke rentang normal.",
+          followUpQuestion: "Pertanyaan Jebakan Dosen: Apakah semua organ tubuh membutuhkan insulin untuk mengambil glukosa dari darah? Organ mana yang dikecualikan?",
+          followUpAnswer: "Tidak semua organ bergantung pada insulin. Sesuai catatan, otak tidak bergantung langsung pada insulin untuk mengambil glukosa."
+        }
+      ],
+
+      // Bank Soal Kuis Cepat (Pilihan Ganda & Benar/Salah)
+      quizQuestions: [
+        {
+          type: "mcq",
+          q: "Organ atau sel manakah yang memproduksi hormon insulin?",
+          options: ["Sel α pankreas", "Sel β pankreas", "Sel hepatosit hati", "Jaringan adiposa"],
+          correct: 1,
+          exp: "Insulin adalah hormon yang diproduksi oleh sel β pankreas untuk membantu glukosa masuk ke sel tubuh."
+        },
+        {
+          type: "tf",
+          q: "Benar atau Salah: Otak bergantung langsung pada insulin untuk dapat mengambil glukosa dari darah.",
+          options: ["Benar", "Salah"],
+          correct: 1,
+          exp: "Salah! Pada catatan Cara Kerja Insulin ditegaskan bahwa otak tidak bergantung langsung pada insulin untuk mengambil glukosa."
+        },
+        {
+          type: "mcq",
+          q: "Pada mekanisme DM Tipe 2, peningkatan lipolisis di jaringan lemak akan meningkatkan kadar...",
+          options: ["Glikogen", "FFA (Free Fatty Acids)", "Hormon plasenta", "Sel β pankreas"],
+          correct: 1,
+          exp: "Pada jaringan lemak yang mengalami resistensi insulin, lipolisis meningkat sehingga FFA (asam lemak bebas) meningkat dan memperburuk resistensi insulin."
+        },
+        {
+          type: "mcq",
+          q: "Apa penyebab utama terjadinya Diabetes Mellitus Tipe 1?",
+          options: [
+            "Peningkatan hormon plasenta saat hamil",
+            "Konsumsi gula berlebih sejak kecil",
+            "Sistem imun menyerang sel β pankreas sehingga terjadi defisiensi insulin absolut",
+            "Penurunan pengosongan lambung"
+          ],
+          correct: 2,
+          exp: "DM Tipe 1 ('pabrik kuncinya rusak') disebabkan sistem imun menyerang sel β pankreas yang memicu defisiensi insulin absolut."
+        },
+        {
+          type: "tf",
+          q: "Benar atau Salah: Semua kondisi hiperglikemia pasti berarti pasien menderita Diabetes Mellitus.",
+          options: ["Benar", "Salah"],
+          correct: 1,
+          exp: "Salah! Hiperglikemia adalah kondisi meningkatnya glukosa darah yang juga bisa dipicu penyakit akut atau obat tertentu. Tidak semua hiperglikemia berarti DM."
+        },
+        {
+          type: "mcq",
+          q: "Dua proses di hati yang meningkatkan produksi glukosa pada mekanisme hiperglikemia adalah...",
+          options: [
+            "Lipolisis dan glikasi",
+            "Glukoneogenesis dan glikogenolisis",
+            "Polifagia dan poliuria",
+            "Absorpsi dan kompensasi"
+          ],
+          correct: 1,
+          exp: "Produksi glukosa hati meningkat karena peningkatan glukoneogenesis (pembentukan glukosa baru) dan glikogenolisis (pemecahan glikogen)."
+        },
+        {
+          type: "mcq",
+          q: "Apa yang dimaksud dengan Indeks Glikemik (IG)?",
+          options: [
+            "Jumlah total gram karbohidrat dalam satu porsi makanan",
+            "Kadar insulin puasa dalam darah",
+            "Kecepatan makanan berkarbohidrat meningkatkan glukosa darah dibanding makanan acuan",
+            "Persentase lemak jenuh dalam makanan"
+          ],
+          correct: 2,
+          exp: "IG menggambarkan kecepatan makanan berkarbohidrat meningkatkan glukosa darah dibanding makanan acuan (IG ≠ jumlah karbohidrat)."
+        },
+        {
+          type: "mcq",
+          q: "Manakah yang BUKAN merupakan tanda bahaya akut pada penanganan hiperglikemia?",
+          options: ["Muntah dan nyeri perut", "Napas cepat/dalam", "Kebingungan & penurunan kesadaran", "Sering merasa lapar (polifagia)"],
+          correct: 3,
+          exp: "Polifagia adalah gejala umum hiperglikemia, sedangkan muntah, nyeri perut, napas cepat/dalam, kebingungan, dan penurunan kesadaran adalah tanda bahaya."
+        },
+        {
+          type: "mcq",
+          q: "Pada hiperglikemia kronis, komplikasi vaskular yang menyerang ginjal disebut...",
+          options: ["Retinopati", "Nefropati", "Neuropati", "Kardiopati"],
+          correct: 1,
+          exp: "Retinopati menyerang mata, Nefropati menyerang ginjal, dan Neuropati menyerang saraf."
+        },
+        {
+          type: "tf",
+          q: "Benar atau Salah: Pada DM Gestasional, hormon plasenta yang meningkat memicu resistensi insulin.",
+          options: ["Benar", "Salah"],
+          correct: 0,
+          exp: "Benar! Kehamilan meningkatkan hormon plasenta → resistensi insulin meningkat → jika kompensasi pankreas tidak cukup maka terjadi DM gestasional."
+        },
+        {
+          type: "mcq",
+          q: "Apa istilah medis untuk gejala 'sering buang air kecil' pada hiperglikemia?",
+          options: ["Polifagia", "Polidipsia", "Poliuria", "Postprandial"],
+          correct: 2,
+          exp: "Poliuria = sering buang air kecil, Polidipsia = sering haus, Polifagia = sering lapar."
+        },
+        {
+          type: "mcq",
+          q: "Zat apa yang terbentuk bersama stres oksidatif akibat glukosa darah meningkat jangka panjang?",
+          options: ["Produk glikasi", "Hormon plasenta", "Asam amino esensial", "Enzim pencernaan"],
+          correct: 0,
+          exp: "Glukosa darah meningkat jangka panjang memicu pembentukan produk glikasi + stres oksidatif yang merusak pembuluh darah dan jaringan."
+        }
+      ],
+
+      // Daftar Lencana Gamifikasi
+      badges: [
+        { id: "first_step", icon: "🌱", name: "Langkah Awal", desc: "Mempelajari topik pertama", req: (s) => s.completedTopics.length >= 1 },
+        { id: "master_insulin", icon: "🔑", name: "Master Insulin", desc: "Menyelesaikan 7 topik Diabetes Mellitus", req: (s) => s.completedTopics.filter(id => ["pengertian-dm","cara-kerja-insulin","dm-tipe-1","dm-tipe-2","dm-gestasional","perbandingan-3-tipe","hubungan-makanan-dm"].includes(id)).length >= 5 },
+        { id: "raja_hiperglikemia", icon: "👑", name: "Raja Hiperglikemia", desc: "Menyelesaikan materi Patofisiologi Hiperglikemia", req: (s) => s.completedTopics.length >= 12 },
+        { id: "oral_warrior", icon: "🎙️", name: "Pejuang Ujian Lisan", desc: "Menyelesaikan minimal 3 sesi Simulasi Ujian Lisan", req: (s) => s.oralCompleted >= 3 },
+        { id: "hot_seat_survivor", icon: "🔥", name: "Survivor Hot Seat", desc: "Menyelesaikan tantangan 5 soal beruntun Hot Seat", req: (s) => s.hotSeatCompleted >= 1 },
+        { id: "quiz_streak", icon: "⚡", name: "Combo Master", desc: "Mencapai streak 5 jawaban benar beruntun di Kuis", req: (s) => s.bestStreak >= 5 }
+      ]
+    };
+
+    /**
+     * ============================================================================
+     * 2. MANAJEMEN STATE & PENYIMPANAN LOKAL (localStorage)
+     * ============================================================================
+     */
+    const STORAGE_KEY = "oralmaster_patofis_dm_v1";
+    const defaultState = {
+      xp: 0,
+      completedTopics: [],
+      topicScores: {}, // { topicId: bestScore }
+      flashcardWeights: {}, // { fcId: weight (1 = hafal, 3 = belum hafal) }
+      oralCompleted: 0,
+      hotSeatCompleted: 0,
+      bestStreak: 0,
+      darkMode: false
+    };
+
+    let userState = loadState();
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? { ...defaultState, ...JSON.parse(saved) } : { ...defaultState };
+      } catch (e) {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(userState));
+      } catch (e) { /* abaikan jika storage penuh */ }
+      updateHeaderStats();
+    }
+
+    function getLevelInfo(xp) {
+      const level = Math.floor(xp / 150) + 1;
+      const currentLevelXp = xp % 150;
+      const titles = [
+        "Mahasiswa Pre-Klinik",
+        "Asisten Laboratorium",
+        "Kandidat Ujian Lisan",
+        "Praktisi Gizi Klinik",
+        "Master Patofisiologi",
+        "Dosen Penguji Kehormatan"
+      ];
+      const title = titles[Math.min(level - 1, titles.length - 1)];
+      return { level, currentLevelXp, nextLevelXp: 150, title };
+    }
+
+    function addXP(amount, reason = "") {
+      const oldLevel = getLevelInfo(userState.xp).level;
+      userState.xp += amount;
+      const newLevel = getLevelInfo(userState.xp).level;
+      saveState();
+
+      if (reason) {
+        showToast(`+${amount} XP — ${reason}`, "success");
+      }
+      if (newLevel > oldLevel) {
+        playSound("levelup");
+        triggerConfetti();
+        showToast(`🎉 NAIK LEVEL! Sekarang kamu Level ${newLevel}!`, "level");
+      }
+    }
+
+    function updateHeaderStats() {
+      const info = getLevelInfo(userState.xp);
+      const elLv = document.getElementById("header-level");
+      const elXp = document.getElementById("header-xp");
+      if (elLv) elLv.textContent = info.level;
+      if (elXp) elXp.textContent = userState.xp;
+    }
+
+    /**
+     * ============================================================================
+     * 3. SISTEM AUDIO WEB AUDIO API & TEXT-TO-SPEECH (TTS)
+     * Semua suara efek dibuat secara sintetis tanpa file audio eksternal.
+     * ============================================================================
+     */
+    let audioCtx = null;
+    let isMuted = false;
+    let ttsRate = 1.0;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playSound(type) {
+      if (isMuted) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "click") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.05);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } else if (type === "swoosh") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(480, now + 0.14);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        } else if (type === "ding") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(587.33, now); // D5
+          osc.frequency.setValueAtTime(880, now + 0.09); // A5
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.35);
+        } else if (type === "buzz") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(160, now);
+          osc.frequency.linearRampToValueAtTime(125, now + 0.25);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        } else if (type === "tick") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(900, now);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+          osc.start(now);
+          osc.stop(now + 0.04);
+        } else if (type === "levelup") {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.type = "triangle";
+            o.frequency.setValueAtTime(freq, now + idx * 0.1);
+            g.gain.setValueAtTime(0.14, now + idx * 0.1);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.1 + 0.3);
+            o.start(now + idx * 0.1);
+            o.stop(now + idx * 0.1 + 0.3);
+          });
+        }
+      } catch (e) { /* abaikan error audio jika diblokir browser */ }
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.getElementById("mute-icon").textContent = isMuted ? "🔇" : "🔊";
+      if (!isMuted) playSound("click");
+      showToast(isMuted ? "Efek suara dimatikan" : "Efek suara aktif", "info");
+    }
+
+    function cycleTtsRate() {
+      playSound("click");
+      const rates = [0.85, 1.0, 1.2];
+      const nextIdx = (rates.indexOf(ttsRate) + 1) % rates.length;
+      ttsRate = rates[nextIdx];
+      document.getElementById("btn-tts-rate").textContent = `🗣️ ${ttsRate.toFixed(1)}x`;
+      showToast(`Kecepatan suara pembaca: ${ttsRate.toFixed(1)}x`, "info");
+    }
+
+    // Text-to-Speech Bahasa Indonesia
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Browser kamu tidak mendukung fitur pembaca suara (TTS).", "warn");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      // Bersihkan simbol panah agar terdengar natural
+      const cleanText = text.replace(/→/g, " menghasilkan ").replace(/≠/g, " tidak sama dengan ").replace(/β/g, " beta ");
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      utter.lang = "id-ID";
+      utter.rate = ttsRate;
+      utter.pitch = 1.02;
+
+      const voices = window.speechSynthesis.getVoices();
+      const idVoice = voices.find(v => v.lang.includes("id"));
+      if (idVoice) utter.voice = idVoice;
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    /**
+     * ============================================================================
+     * 4. UI HELPERS: DARK MODE, TOAST NOTIFIKASI, DAN KONFETI
+     * ============================================================================
+     */
+    function applyTheme() {
+      const html = document.documentElement;
+      if (userState.darkMode) {
+        html.classList.add("dark");
+        document.getElementById("theme-icon").textContent = "☀️";
+      } else {
+        html.classList.remove("dark");
+        document.getElementById("theme-icon").textContent = "🌙";
+      }
+    }
+
+    function toggleDarkMode() {
+      playSound("click");
+      userState.darkMode = !userState.darkMode;
+      saveState();
+      applyTheme();
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colors = {
+        info: "bg-slate-800 text-white dark:bg-slate-100 dark:text-slate-900",
+        success: "bg-emerald-600 text-white",
+        warn: "bg-amber-500 text-white",
+        level: "bg-gradient-to-r from-purple-600 to-pink-600 text-white"
+      };
+      toast.className = `${colors[type] || colors.info} px-4 py-2.5 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold text-center transition-all duration-300 transform translate-y-0 opacity-100`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(-10px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    // Efek Konfeti Ringan via Canvas
+    function triggerConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const pieces = [];
+      const colors = ["#3b82f6", "#10b981", "#8b5cf6", "#ec4899", "#f59e0b"];
+      for (let i = 0; i < 65; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 100,
+          w: 7 + Math.random() * 6,
+          h: 7 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: 3 + Math.random() * 4,
+          vx: -2 + Math.random() * 4,
+          rot: Math.random() * 360,
+          vRot: -5 + Math.random() * 10
+        });
+      }
+
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 110) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    /**
+     * ============================================================================
+     * 5. NAVIGASI HALAMAN
+     * ============================================================================
+     */
+    let currentPage = "home";
+    let activeTopicId = null;
+
+    function navigateTo(page, param = null) {
+      playSound("swoosh");
+      // Hentikan timer atau rekaman ujian lisan jika berpindah halaman
+      stopOralTimer();
+      stopSpeechRecognition();
+      window.speechSynthesis && window.speechSynthesis.cancel();
+
+      currentPage = page;
+      if (param) activeTopicId = param;
+
+      // Update navigasi aktif di mobile
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const isTarget = btn.getAttribute("data-nav") === page;
+        btn.className = isTarget
+          ? "nav-btn flex flex-col items-center p-1.5 rounded-xl text-xs font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60"
+          : "nav-btn flex flex-col items-center p-1.5 rounded-xl text-xs font-medium text-slate-500 dark:text-slate-400";
+      });
+
+      const app = document.getElementById("app-container");
+      app.innerHTML = "";
+      const wrapper = document.createElement("div");
+      wrapper.className = "page-enter";
+
+      if (page === "home") wrapper.innerHTML = renderHome();
+      else if (page === "learn") wrapper.innerHTML = renderLearn(activeTopicId);
+      else if (page === "flashcard") wrapper.innerHTML = renderFlashcard();
+      else if (page === "oral") wrapper.innerHTML = renderOralExam();
+      else if (page === "quiz") wrapper.innerHTML = renderQuiz();
+      else if (page === "glossary") wrapper.innerHTML = renderGlossary();
+      else if (page === "progress") wrapper.innerHTML = renderProgress();
+
+      app.appendChild(wrapper);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      // Inisialisasi skrip khusus setelah halaman terpasang
+      if (page === "flashcard") initFlashcardView();
+      if (page === "oral") initOralView();
+      if (page === "quiz") initQuizView();
+      if (page === "glossary") filterGlossary();
+    }
+
+    /**
+     * ============================================================================
+     * 6. HALAMAN 1: BERANDA (HOME)
+     * ============================================================================
+     */
+    function renderHome() {
+      const lv = getLevelInfo(userState.xp);
+      const progressPct = Math.round((lv.currentLevelXp / lv.nextLevelXp) * 100);
+      const learnedCount = userState.completedTopics.length;
+      const totalTopics = MATERI_DATA.topics.length;
+
+      const menuItems = [
+        { id: "oral", title: "Simulasi Ujian Lisan", desc: "Latihan jawab lisan (suara/teks) + timer & evaluasi kata kunci dosen.", icon: "🎙️", badge: "FITUR UTAMA", gradient: "from-blue-600 to-indigo-600 text-white shadow-blue-500/25" },
+        { id: "learn", title: "Mode Belajar Interaktif", desc: "15 topik lengkap dengan analogi kunci-pintu & animasi alur glukosa.", icon: "📚", badge: `${learnedCount}/${totalTopics} Topik`, gradient: "from-emerald-500 to-teal-600 text-white shadow-emerald-500/20" },
+        { id: "flashcard", title: "Flashcard 3D Pintar", desc: "Kartu bolak-balik + suara TTS & pengulangan otomatis kartu sulit.", icon: "🗂️", badge: "Spaced Repetition", gradient: "from-purple-500 to-violet-600 text-white shadow-purple-500/20" },
+        { id: "quiz", title: "Kuis Cepat & Combo", desc: "10 soal acak Pilihan Ganda & Benar/Salah dengan sistem streak.", icon: "⚡", badge: "10 Soal", gradient: "from-amber-500 to-orange-500 text-white shadow-amber-500/20" },
+        { id: "glossary", title: "Kamus Istilah Klinis", desc: "21 istilah penting dari kedua gambar lengkap dengan pencarian cepat.", icon: "📖", badge: "21 Istilah", gradient: "from-pink-500 to-rose-500 text-white shadow-pink-500/20" },
+        { id: "progress", title: "Progres & Lencana", desc: "Pantau XP, level, lencana, serta rekomendasi topik yang perlu diulang.", icon: "🏆", badge: `Lv.${lv.level}`, gradient: "from-cyan-500 to-blue-500 text-white shadow-cyan-500/20" }
+      ];
+
+      return `
+        <!-- Hero Banner dengan Maskot SVG Interaktif -->
+        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 text-white p-6 sm:p-8 shadow-xl shadow-indigo-500/15 mb-6">
+          <div class="absolute -right-10 -top-10 w-44 h-44 bg-white/10 rounded-full blur-2xl"></div>
+          <div class="absolute -left-10 -bottom-10 w-40 h-40 bg-pink-400/20 rounded-full blur-2xl"></div>
+
+          <div class="relative flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="text-center sm:text-left flex-1">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold tracking-wide mb-3">
+                🩺 Patofisiologi & Gizi Klinik • 100% Sesuai Catatan
+              </span>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug mb-2">
+                Siap Taklukkan Ujian Lisan DM & Hiperglikemia!
+              </h1>
+              <p class="text-blue-100 text-sm sm:text-base leading-relaxed mb-5 max-w-xl">
+                Latih pemahaman konsep, analogi kunci-pintu insulin, hingga simulasi tanya-jawab lisan langsung bersama penguji virtual.
+              </p>
+              <div class="flex flex-wrap justify-center sm:justify-start gap-3">
+                <button onclick="navigateTo('oral')" class="px-5 py-3 rounded-2xl bg-white text-indigo-700 font-bold text-sm shadow-lg hover:bg-blue-50 btn-bounce flex items-center gap-2">
+                  <span>🎙️ Mulai Ujian Lisan</span>
+                </button>
+                <button onclick="navigateTo('learn')" class="px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white font-semibold text-sm border border-white/25 btn-bounce">
+                  📚 Pelajari Materi
+                </button>
+              </div>
+            </div>
+
+            <!-- Maskot Karakter Pankreas & Tetesan Glukosa SVG -->
+            <div onclick="petMascot()" class="cursor-pointer select-none flex flex-col items-center group" title="Klik maskot untuk menyapa!">
+              <div class="relative w-36 h-36 sm:w-40 sm:h-40 flex items-center justify-center">
+                <!-- Karakter Pankreas Ceria -->
+                <svg class="w-32 h-32 mascot-float drop-shadow-lg" viewBox="0 0 140 140" fill="none">
+                  <!-- Badan Pankreas -->
+                  <path d="M22 86C14 76 18 58 34 52C52 45 78 34 102 36C118 37 126 48 122 61C118 74 102 77 86 81C66 86 48 98 32 94C27 93 24 89 22 86Z" fill="#FBBF24" stroke="#F59E0B" stroke-width="3"/>
+                  <!-- Tekstur Lobus Pankreas -->
+                  <circle cx="45" cy="68" r="8" fill="#FDE68A" opacity="0.6"/>
+                  <circle cx="68" cy="58" r="9" fill="#FDE68A" opacity="0.6"/>
+                  <circle cx="95" cy="52" r="7" fill="#FDE68A" opacity="0.6"/>
+                  <!-- Mata Lucu -->
+                  <circle class="mascot-eye" cx="62" cy="64" r="4.5" fill="#1E293B"/>
+                  <circle cx="63.5" cy="62.5" r="1.5" fill="white"/>
+                  <circle class="mascot-eye" cx="84" cy="60" r="4.5" fill="#1E293B"/>
+                  <circle cx="85.5" cy="58.5" r="1.5" fill="white"/>
+                  <!-- Pipi Merona -->
+                  <ellipse cx="55" cy="70" rx="4" ry="2.5" fill="#FB7185" opacity="0.7"/>
+                  <ellipse cx="91" cy="66" rx="4" ry="2.5" fill="#FB7185" opacity="0.7"/>
+                  <!-- Senyum -->
+                  <path d="M68 69C71 73 76 72 79 68" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Kunci Insulin Mini di Tangan -->
+                  <circle cx="108" cy="84" r="7" stroke="#38BDF8" stroke-width="3" fill="#E0F2FE"/>
+                  <path d="M115 84H128M124 84V89M128 84V89" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+
+                <!-- Karakter Tetesan Glukosa Pendamping -->
+                <svg class="w-12 h-12 glucose-float absolute bottom-1 left-1 drop-shadow" viewBox="0 0 60 60" fill="none">
+                  <path d="M30 8C30 8 14 27 14 38C14 46.8366 21.1634 54 30 54C38.8366 54 46 46.8366 46 38C46 27 30 8 30 8Z" fill="#FB7185" stroke="#FFF1F2" stroke-width="2.5"/>
+                  <circle cx="25" cy="37" r="2.2" fill="#1E293B"/>
+                  <circle cx="35" cy="37" r="2.2" fill="#1E293B"/>
+                  <path d="M27 42C29 44 31 44 33 42" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span id="mascot-speech" class="text-[11px] bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full font-medium group-hover:bg-white/30 transition">
+                "Halo! Aku Pankreas & Glukosa 👋"
+              </span>
+            </div>
+          </div>
+
+          <!-- Progress Bar Level -->
+          <div class="mt-6 pt-4 border-t border-white/15">
+            <div class="flex justify-between items-center text-xs font-semibold mb-1.5">
+              <span>Level ${lv.level} • ${lv.title}</span>
+              <span>${lv.currentLevelXp} / ${lv.nextLevelXp} XP</span>
+            </div>
+            <div class="w-full h-2.5 bg-black/20 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-amber-300 to-emerald-300 rounded-full transition-all duration-500" style="width: ${progressPct}%"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Grid 6 Menu Utama -->
+        <section>
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-lg font-bold text-slate-800 dark:text-slate-100">Pilih Mode Latihan</h2>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Ketuk kartu untuk mulai</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${menuItems.map((item, idx) => `
+              <button onclick="navigateTo('${item.id}')" style="animation-delay: ${idx * 60}ms"
+                class="stagger-item text-left p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all btn-bounce flex flex-col justify-between group">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${item.gradient} flex items-center justify-center text-2xl shadow-md">
+                      ${item.icon}
+                    </div>
+                    <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                      ${item.badge}
+                    </span>
+                  </div>
+                  <h3 class="font-bold text-base text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mb-1">
+                    ${item.title}
+                  </h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                    ${item.desc}
+                  </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-bold text-blue-600 dark:text-blue-400">
+                  <span>Buka sekarang</span>
+                  <span class="group-hover:translate-x-1 transition-transform">→</span>
+                </div>
+              </button>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function petMascot() {
+      playSound("ding");
+      const phrases = [
+        "Insulin = kunci pembuka pintu sel! 🔑",
+        "Ingat: Otak tidak butuh insulin untuk ambil glukosa! 🧠",
+        "Tidak semua hiperglikemia berarti DM ya! 📈",
+        "Semangat ujian lisannya, kamu pasti bisa! 💪"
+      ];
+      const speechEl = document.getElementById("mascot-speech");
+      if (speechEl) {
+        speechEl.textContent = `"${phrases[Math.floor(Math.random() * phrases.length)]}"`;
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 7. HALAMAN 2: MODE BELAJAR (15 TOPIK + SIMULASI INTERAKTIF)
+     * ============================================================================
+     */
+    let learnFilter = "ALL";
+
+    function renderLearn(selectedTopicId = null) {
+      if (selectedTopicId) {
+        return renderTopicDetail(selectedTopicId);
+      }
+
+      const filteredTopics = MATERI_DATA.topics.filter(t => {
+        if (learnFilter === "ALL") return true;
+        if (learnFilter === "DM") return t.source.includes("Gambar 1");
+        if (learnFilter === "HIPER") return t.source.includes("Gambar 2");
+        return true;
+      });
+
+      return `
+        <div class="mb-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div>
+              <h1 class="text-xl sm:text-2xl font-extrabold">📚 Mode Belajar Terstruktur</h1>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">15 topik lengkap dari catatan kuliah dengan analogi & simulasi visual.</p>
+            </div>
+            <div class="flex gap-1.5 bg-slate-200/70 dark:bg-slate-800 p-1 rounded-2xl text-xs font-bold">
+              <button onclick="setLearnFilter('ALL')" class="px-3 py-1.5 rounded-xl transition ${learnFilter==='ALL' ? 'bg-white dark:bg-slate-700 shadow text-blue-600 dark:text-blue-300' : 'text-slate-600 dark:text-slate-400'}">Semua (15)</button>
+              <button onclick="setLearnFilter('DM')" class="px-3 py-1.5 rounded-xl transition ${learnFilter==='DM' ? 'bg-white dark:bg-slate-700 shadow text-blue-600 dark:text-blue-300' : 'text-slate-600 dark:text-slate-400'}">Gambar 1: DM (7)</button>
+              <button onclick="setLearnFilter('HIPER')" class="px-3 py-1.5 rounded-xl transition ${learnFilter==='HIPER' ? 'bg-white dark:bg-slate-700 shadow text-blue-600 dark:text-blue-300' : 'text-slate-600 dark:text-slate-400'}">Gambar 2: Hiperglikemia (8)</button>
+            </div>
+          </div>
+
+          <!-- Shortcut Simulasi Interaktif Langsung -->
+          <div class="p-4 rounded-2xl bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-950/50 dark:to-purple-950/50 border border-indigo-200/70 dark:border-indigo-800/50 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">🎮</span>
+              <div>
+                <h3 class="text-sm font-bold text-indigo-900 dark:text-indigo-200">Laboratorium Simulasi Interaktif</h3>
+                <p class="text-xs text-indigo-700/80 dark:text-indigo-300/80">Coba animasi Kunci-Pintu Insulin & Alur Regulasi Glukosa bertahap!</p>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="navigateTo('learn', 'cara-kerja-insulin')" class="px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold btn-bounce">🔑 Simulasi Kunci-Pintu</button>
+              <button onclick="navigateTo('learn', 'hubungan-makanan-dm')" class="px-3 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold btn-bounce">🔄 Simulasi Alur</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid Kartu Topik -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${filteredTopics.map((topic, idx) => {
+            const isDone = userState.completedTopics.includes(topic.id);
+            return `
+              <button onclick="navigateTo('learn', '${topic.id}')" style="animation-delay: ${idx * 40}ms"
+                class="stagger-item text-left p-5 rounded-3xl bg-white dark:bg-slate-900 border ${isDone ? 'border-emerald-300 dark:border-emerald-800' : 'border-slate-200/80 dark:border-slate-800'} shadow-sm hover:shadow-md transition-all btn-bounce flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-2xl p-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800">${topic.icon}</span>
+                    ${isDone
+                      ? `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">✅ Selesai</span>`
+                      : `<span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${topic.source.split(':')[0]}</span>`
+                    }
+                  </div>
+                  <h3 class="font-bold text-base text-slate-800 dark:text-slate-100 mb-1">${topic.title}</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${topic.shortDesc}</p>
+                </div>
+                <div class="mt-4 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center text-xs font-bold text-blue-600 dark:text-blue-400">
+                  <span>Pelajari & Simulasi</span>
+                  <span>→</span>
+                </div>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function setLearnFilter(filter) {
+      playSound("click");
+      learnFilter = filter;
+      navigateTo("learn", null);
+    }
+
+    function renderTopicDetail(topicId) {
+      const idx = MATERI_DATA.topics.findIndex(t => t.id === topicId);
+      const topic = MATERI_DATA.topics[idx] || MATERI_DATA.topics[0];
+      const prevTopic = idx > 0 ? MATERI_DATA.topics[idx - 1] : null;
+      const nextTopic = idx < MATERI_DATA.topics.length - 1 ? MATERI_DATA.topics[idx + 1] : null;
+      const isDone = userState.completedTopics.includes(topic.id);
+
+      // Widget Simulasi Interaktif Khusus Topik
+      let interactiveWidget = "";
+      if (topic.interactiveType === "lock-and-key" || ["dm-tipe-1", "dm-tipe-2", "dm-gestasional"].includes(topic.id)) {
+        interactiveWidget = renderLockAndKeySimulator(topic.id);
+      }
+      if (topic.interactiveType === "flow-animation" || topic.id === "regulasi-normal") {
+        interactiveWidget += renderFlowStepSimulator("normal");
+      }
+      if (topic.interactiveType === "flow-complication") {
+        interactiveWidget += renderFlowStepSimulator("complication");
+      }
+      if (topic.interactiveType === "table-dm") {
+        interactiveWidget += renderInteractiveDmTable();
+      }
+      if (topic.interactiveType === "table-hyper") {
+        interactiveWidget += renderInteractiveHyperTable();
+      }
+
+      return `
+        <!-- Tombol Kembali -->
+        <div class="flex items-center justify-between mb-4">
+          <button onclick="activeTopicId=null; navigateTo('learn')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 btn-bounce">
+            ← Semua Topik
+          </button>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-300">
+            Topik ${idx + 1} dari ${MATERI_DATA.topics.length} • ${topic.source}
+          </span>
+        </div>
+
+        <!-- Kartu Konten Utama Topik -->
+        <article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-7 shadow-sm mb-5">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div class="flex items-center gap-3">
+              <span class="text-3xl p-3 rounded-2xl bg-blue-50 dark:bg-blue-950/60">${topic.icon}</span>
+              <div>
+                <h1 class="text-xl sm:text-2xl font-extrabold text-slate-800 dark:text-slate-100">${topic.title}</h1>
+                <p class="text-xs text-slate-500 dark:text-slate-400">${topic.shortDesc}</p>
+              </div>
+            </div>
+            <button onclick="speakText(\`${topic.title}. ${topic.definition}. ${topic.points.join('. ')}\`)" class="p-3 rounded-2xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-300 hover:bg-blue-100 btn-bounce shrink-0" title="Bacakan Materi (TTS)">
+              🔊
+            </button>
+          </div>
+
+          <!-- Definisi Singkat -->
+          <div class="p-4 rounded-2xl bg-blue-50/80 dark:bg-blue-950/40 border-l-4 border-blue-500 mb-5">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400 block mb-1">Definisi & Konsep Inti</span>
+            <p class="text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100 leading-relaxed">${topic.definition}</p>
+          </div>
+
+          <!-- Poin-Poin Terstruktur -->
+          <div class="mb-5">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">Poin-Poin Penting (Sesuai Catatan)</h3>
+            <ul class="space-y-2.5">
+              ${topic.points.map((pt, i) => `
+                <li class="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                  <span class="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-900/70 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                  <span class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${pt}</span>
+                </li>
+              `).join("")}
+            </ul>
+          </div>
+
+          <!-- Kotak Analogi Mudah Diingat -->
+          <div class="p-4 rounded-2xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="text-lg">💡</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">Analogi Mudah Diingat</span>
+            </div>
+            <p class="text-sm text-amber-950 dark:text-amber-100 leading-relaxed">${topic.analogy}</p>
+          </div>
+
+          <!-- Simulasi Interaktif (Jika Tersedia pada Topik Ini) -->
+          ${interactiveWidget}
+
+          <!-- Tombol Tandai Sudah Dipelajari -->
+          <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <button onclick="markTopicComplete('${topic.id}')" class="w-full sm:w-auto px-5 py-3 rounded-2xl font-bold text-sm btn-bounce flex items-center justify-center gap-2 ${isDone ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300' : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-500/20'}">
+              <span>${isDone ? "✅ Sudah Dipelajari (+25 XP Diraih)" : "✨ Tandai Sudah Dipelajari (+25 XP)"}</span>
+            </button>
+
+            <div class="flex gap-2 w-full sm:w-auto justify-between sm:justify-end">
+              ${prevTopic ? `<button onclick="navigateTo('learn', '${prevTopic.id}')" class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold btn-bounce">← Sebelumnya</button>` : `<div></div>`}
+              ${nextTopic ? `<button onclick="navigateTo('learn', '${nextTopic.id}')" class="px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold btn-bounce">Topik Berikutnya →</button>` : ``}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function markTopicComplete(topicId) {
+      if (!userState.completedTopics.includes(topicId)) {
+        userState.completedTopics.push(topicId);
+        playSound("ding");
+        addXP(25, "Menyelesaikan topik belajar!");
+        navigateTo("learn", topicId);
+      } else {
+        playSound("click");
+        showToast("Topik ini sudah ditandai selesai 👍", "info");
+      }
+    }
+
+    /**
+     * SIMULASI INTERAKTIF A: ANALOGI KUNCI-PINTU INSULIN
+     */
+    function renderLockAndKeySimulator(contextTopicId) {
+      let defaultMode = "normal";
+      if (contextTopicId === "dm-tipe-1") defaultMode = "dm1";
+      else if (contextTopicId === "dm-tipe-2") defaultMode = "dm2";
+      else if (contextTopicId === "dm-gestasional") defaultMode = "dmg";
+
+      return `
+        <div class="mt-6 p-5 rounded-3xl bg-gradient-to-br from-slate-900 to-indigo-950 text-white border border-indigo-500/30 shadow-lg">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-300">Simulasi Interaktif</span>
+              <h4 class="text-base font-extrabold">🔑 Analogi Kunci-Pintu & Glukosa Masuk Sel</h4>
+            </div>
+            <span class="text-[11px] bg-white/10 px-2.5 py-1 rounded-full">Ketuk mode lalu tekan tombol aksi!</span>
+          </div>
+
+          <!-- Pilih Kondisi -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4" id="lock-mode-btns">
+            <button onclick="setLockSimMode('normal')" data-lmode="normal" class="lock-tab px-3 py-2 rounded-xl text-xs font-bold transition ${defaultMode==='normal' ? 'bg-emerald-500 text-white' : 'bg-white/10 text-slate-200'}">✅ Normal</button>
+            <button onclick="setLockSimMode('dm1')" data-lmode="dm1" class="lock-tab px-3 py-2 rounded-xl text-xs font-bold transition ${defaultMode==='dm1' ? 'bg-pink-500 text-white' : 'bg-white/10 text-slate-200'}">🏭 DM Tipe 1</button>
+            <button onclick="setLockSimMode('dm2')" data-lmode="dm2" class="lock-tab px-3 py-2 rounded-xl text-xs font-bold transition ${defaultMode==='dm2' ? 'bg-amber-500 text-white' : 'bg-white/10 text-slate-200'}">🚪 DM Tipe 2</button>
+            <button onclick="setLockSimMode('dmg')" data-lmode="dmg" class="lock-tab px-3 py-2 rounded-xl text-xs font-bold transition ${defaultMode==='dmg' ? 'bg-purple-500 text-white' : 'bg-white/10 text-slate-200'}">🤰 Gestasional</button>
+          </div>
+
+          <!-- Panggung Visual Animasi -->
+          <div onclick="runLockAnimation()" class="cursor-pointer relative rounded-2xl bg-slate-800/90 border border-white/10 p-4 sm:p-6 overflow-hidden select-none">
+            <div class="grid grid-cols-3 items-center gap-2 text-center relative z-10">
+              <!-- Kiri: Pembuluh Darah (Glukosa = Orang) -->
+              <div class="p-3 rounded-2xl bg-rose-500/20 border border-rose-400/30">
+                <div class="text-xs font-bold text-rose-300 mb-2">Pembuluh Darah</div>
+                <div id="sim-glucose-group" class="flex justify-center gap-1.5 text-2xl transition-all duration-700">
+                  <span>🔴</span><span>🔴</span><span>🔴</span>
+                </div>
+                <div class="text-[11px] text-rose-200 mt-1">Glukosa (Orang)</div>
+              </div>
+
+              <!-- Tengah: Pankreas & Kunci Insulin -->
+              <div class="flex flex-col items-center justify-center">
+                <div id="sim-key-icon" class="key-move text-3xl sm:text-4xl mb-1">🔑</div>
+                <div id="sim-key-label" class="text-[11px] font-bold text-amber-300">Insulin (Kunci)</div>
+                <button type="button" class="mt-2 px-3 py-1.5 rounded-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-[11px] shadow btn-bounce">
+                  👆 Ketuk Jalankan
+                </button>
+              </div>
+
+              <!-- Kanan: Rumah Tujuan (Sel Otot & Lemak) -->
+              <div class="p-3 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 relative">
+                <div class="text-xs font-bold text-emerald-300 mb-2">Sel Otot & Lemak</div>
+                <div class="flex items-center justify-center gap-2">
+                  <div id="sim-door" class="door-panel w-9 h-12 rounded-lg bg-amber-600 border-2 border-amber-300 flex items-center justify-end pr-1 shadow-md">
+                    <span class="w-1.5 h-1.5 rounded-full bg-yellow-200"></span>
+                  </div>
+                  <div id="sim-cell-inside" class="text-xl">🏠</div>
+                </div>
+                <div class="text-[11px] text-emerald-200 mt-1">Rumah Tujuan</div>
+              </div>
+            </div>
+
+            <!-- Keterangan Hasil Simulasi -->
+            <div id="sim-lock-status" class="mt-4 p-3 rounded-xl bg-black/30 text-xs text-cyan-100 text-center leading-relaxed">
+              Ketuk tombol <b>"Ketuk Jalankan"</b> di atas untuk melihat bagaimana insulin membuka pintu sel!
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-300 mt-2.5 flex items-center gap-1.5">
+            <span>🧠</span> <span><b>Catatan:</b> Otak tidak bergantung langsung pada insulin untuk mengambil glukosa.</span>
+          </p>
+        </div>
+      `;
+    }
+
+    let currentLockMode = "normal";
+    function setLockSimMode(mode) {
+      playSound("click");
+      currentLockMode = mode;
+      document.querySelectorAll(".lock-tab").forEach(btn => {
+        const active = btn.getAttribute("data-lmode") === mode;
+        btn.className = `lock-tab px-3 py-2 rounded-xl text-xs font-bold transition ${active ? 'bg-cyan-500 text-slate-950' : 'bg-white/10 text-slate-200'}`;
+      });
+      // Reset posisi visual
+      const key = document.getElementById("sim-key-icon");
+      const door = document.getElementById("sim-door");
+      const glucose = document.getElementById("sim-glucose-group");
+      const cellInside = document.getElementById("sim-cell-inside");
+      if (key) { key.style.transform = "translateX(0)"; key.textContent = mode === "dm1" ? "🚫" : (mode === "dm2" ? "🔑🔑" : "🔑"); }
+      if (door) { door.classList.remove("door-open", "door-jammed"); }
+      if (glucose) { glucose.style.transform = "translateX(0)"; glucose.innerHTML = "<span>🔴</span><span>🔴</span><span>🔴</span>"; }
+      if (cellInside) { cellInside.innerHTML = "🏠"; }
+      runLockAnimation();
+    }
+
+    function runLockAnimation() {
+      const key = document.getElementById("sim-key-icon");
+      const door = document.getElementById("sim-door");
+      const glucose = document.getElementById("sim-glucose-group");
+      const cellInside = document.getElementById("sim-cell-inside");
+      const status = document.getElementById("sim-lock-status");
+      if (!key || !door || !status) return;
+
+      // Reset singkat sebelum animasi
+      door.classList.remove("door-open", "door-jammed");
+      key.style.transform = "translateX(0)";
+      glucose.style.transform = "translateX(0)";
+
+      setTimeout(() => {
+        if (currentLockMode === "normal") {
+          playSound("ding");
+          key.textContent = "🔑";
+          key.style.transform = "translateX(38px) rotate(25deg)";
+          door.classList.add("door-open");
+          glucose.innerHTML = "<span>🔴</span>";
+          cellInside.innerHTML = "🏠✨🔴🔴";
+          status.innerHTML = "✅ <b>Normal:</b> Kunci insulin membuka pintu sel dengan lancar → glukosa masuk ke sel otot & lemak → kadar glukosa darah normal!";
+        } else if (currentLockMode === "dm1") {
+          playSound("buzz");
+          key.textContent = "🚫";
+          door.classList.add("door-jammed");
+          glucose.innerHTML = "<span>🔴</span><span>🔴</span><span>🔴</span><span>🔴</span>";
+          cellInside.innerHTML = "🏠🔒";
+          status.innerHTML = "🏭 <b>DM Tipe 1 (Pabrik Kuncinya Rusak):</b> Sistem imun menyerang sel β pankreas → defisiensi insulin absolut → pintu terkunci & glukosa menumpuk di darah (hiperglikemia)!";
+        } else if (currentLockMode === "dm2") {
+          playSound("buzz");
+          key.textContent = "🔑🔑";
+          key.style.transform = "translateX(28px)";
+          door.classList.add("door-jammed");
+          glucose.innerHTML = "<span>🔴</span><span>🔴</span><span>🔴</span>";
+          cellInside.innerHTML = "🏠⚠️";
+          status.innerHTML = "🚪 <b>DM Tipe 2 (Kunci Ada, Pintu Susah Dibuka):</b> Resistensi insulin membuat pintu sel macet. Pankreas lembur produksi insulin (hiperinsulinemia), lama-lama sel β kelelahan → hiperglikemia!";
+        } else if (currentLockMode === "dmg") {
+          playSound("buzz");
+          key.textContent = "🤰🔑";
+          key.style.transform = "translateX(26px)";
+          door.classList.add("door-jammed");
+          glucose.innerHTML = "<span>🔴</span><span>🔴</span><span>🔴</span>";
+          cellInside.innerHTML = "🏠🤰";
+          status.innerHTML = "🤰 <b>DM Gestasional (Saat Hamil, Pintu Makin Susah Dibuka):</b> Hormon plasenta meningkatkan resistensi insulin. Jika kompensasi pankreas tidak cukup → hiperglikemia!";
+        }
+      }, 80);
+    }
+
+    /**
+     * SIMULASI INTERAKTIF B: ALUR BERTAHAP (STEP-BY-STEP)
+     */
+    let flowStepIndex = 0;
+    function renderFlowStepSimulator(flowType) {
+      flowStepIndex = 0;
+      const steps = flowType === "normal"
+        ? [
+            { icon: "🍚", title: "1. Karbohidrat (Makanan)", desc: "Karbohidrat dikonsumsi dan dicerna menjadi glukosa (diserap usus)." },
+            { icon: "📈", title: "2. Glukosa Naik (Darah)", desc: "Kadar glukosa di dalam pembuluh darah meningkat." },
+            { icon: "🟡", title: "3. Pankreas Deteksi", desc: "Sel β pankreas mendeteksi kenaikan glukosa darah." },
+            { icon: "🔑", title: "4. Insulin Naik (Dilepaskan)", desc: "Pankreas melepaskan hormon insulin ke aliran darah." },
+            { icon: "💪", title: "5. Glukosa Masuk Jaringan", desc: "Glukosa masuk ke sel otot, jaringan lemak, dan hati untuk energi/disimpan → glukosa darah kembali normal!" }
+          ]
+        : [
+            { icon: "📈", title: "1. Glukosa Meningkat Jangka Panjang", desc: "Hiperglikemia kronis berlangsung terus-menerus." },
+            { icon: "⚗️", title: "2. Produk Glikasi + Stres Oksidatif", desc: "Terbentuk produk glikasi dan stres oksidatif dalam tubuh." },
+            { icon: "🩸", title: "3. Gangguan Pembuluh Darah & Jaringan", desc: "Terjadi kerusakan pada sistem vaskular (pembuluh darah) dan jaringan." },
+            { icon: "⚠️", title: "4. Risiko Komplikasi Metabolik & Vaskular", desc: "Memicu retinopati (mata), nefropati (ginjal), neuropati (saraf), dan penyakit kardiovaskular." }
+          ];
+
+      window._activeFlowSteps = steps;
+
+      return `
+        <div class="mt-6 p-5 rounded-3xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400">Animasi Alur Bertahap</span>
+              <h4 class="text-base font-extrabold">${flowType === "normal" ? "🔄 Alur Makanan → Insulin → Glukosa Masuk Sel" : "⚠️ Alur Patofisiologi Komplikasi Kronis"}</h4>
+            </div>
+            <button onclick="advanceFlowStep()" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold shadow btn-bounce">
+              ▶️ Lanjut Tahap Berikutnya
+            </button>
+          </div>
+
+          <div class="space-y-2" id="flow-steps-container">
+            ${steps.map((st, i) => `
+              <div id="flow-node-${i}" class="p-3 rounded-2xl border transition-all duration-300 flex items-center gap-3 ${i === 0 ? 'bg-purple-100/80 dark:bg-purple-950/70 border-purple-400 scale-[1.01] shadow-sm' : 'bg-white/60 dark:bg-slate-900/50 border-slate-200/60 dark:border-slate-800 opacity-55'}">
+                <span class="text-2xl">${st.icon}</span>
+                <div>
+                  <div class="text-xs sm:text-sm font-bold">${st.title}</div>
+                  <div class="text-xs text-slate-600 dark:text-slate-300">${st.desc}</div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function advanceFlowStep() {
+      const steps = window._activeFlowSteps || [];
+      if (!steps.length) return;
+      playSound("ding");
+      flowStepIndex = (flowStepIndex + 1) % steps.length;
+      steps.forEach((_, i) => {
+        const el = document.getElementById(`flow-node-${i}`);
+        if (!el) return;
+        if (i <= flowStepIndex) {
+          el.className = `p-3 rounded-2xl border transition-all duration-300 flex items-center gap-3 ${i === flowStepIndex ? 'bg-purple-100 dark:bg-purple-950/80 border-purple-500 scale-[1.01] shadow-md' : 'bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-300/70 dark:border-emerald-800'}`;
+        } else {
+          el.className = "p-3 rounded-2xl border transition-all duration-300 flex items-center gap-3 bg-white/60 dark:bg-slate-900/50 border-slate-200/60 dark:border-slate-800 opacity-50";
+        }
+      });
+    }
+
+    /**
+     * TABEL PERBANDINGAN INTERAKTIF (Bisa Diketuk per Baris)
+     */
+    function renderInteractiveDmTable() {
+      return `
+        <div class="mt-6">
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-sm font-extrabold text-indigo-600 dark:text-indigo-400">📊 Tabel Perbandingan 3 Tipe DM (Ketuk baris untuk sorot)</h4>
+          </div>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="bg-amber-100 dark:bg-amber-950/70 text-amber-950 dark:text-amber-200 font-bold">
+                  <th class="p-3 border-b border-slate-200 dark:border-slate-700">Aspek</th>
+                  <th class="p-3 border-b border-slate-200 dark:border-slate-700">Tipe 1</th>
+                  <th class="p-3 border-b border-slate-200 dark:border-slate-700">Tipe 2</th>
+                  <th class="p-3 border-b border-slate-200 dark:border-slate-700">Gestasional</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${MATERI_DATA.dmComparisonTable.map((row, idx) => `
+                  <tr onclick="highlightTableRow(this, '${row.note}')" class="cursor-pointer hover:bg-blue-50/70 dark:hover:bg-blue-950/40 transition border-b border-slate-100 dark:border-slate-800">
+                    <td class="p-3 font-bold text-slate-800 dark:text-slate-100 bg-slate-50/80 dark:bg-slate-800/40">${row.aspect}</td>
+                    <td class="p-3 text-slate-700 dark:text-slate-300">${row.type1}</td>
+                    <td class="p-3 text-slate-700 dark:text-slate-300">${row.type2}</td>
+                    <td class="p-3 text-slate-700 dark:text-slate-300">${row.gestational}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+          <div id="table-row-note" class="mt-2 p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-xs text-indigo-800 dark:text-indigo-200 font-medium">
+            💡 Ketuk salah satu baris pada tabel di atas untuk melihat catatan penjelasannya!
+          </div>
+        </div>
+      `;
+    }
+
+    function renderInteractiveHyperTable() {
+      return `
+        <div class="mt-6">
+          <h4 class="text-sm font-extrabold text-rose-600 dark:text-rose-400 mb-2">📊 Tabel Hiperglikemia vs Diabetes Mellitus (Ketuk baris)</h4>
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="bg-blue-100 dark:bg-blue-950/80 text-blue-950 dark:text-blue-200 font-bold">
+                  <th class="p-3 border-b border-slate-200 dark:border-slate-700">Aspek</th>
+                  <th class="p-3 border-b border-slate-200 dark:border-slate-700">Hiperglikemia</th>
+                  <th class="p-3 border-b border-slate-200 dark:border-slate-700">Diabetes Mellitus</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${MATERI_DATA.hyperVsDmTable.map(row => `
+                  <tr onclick="highlightTableRow(this, 'Aspek ${row.aspect}: Hiperglikemia (${row.hyper}) vs DM (${row.dm})')" class="cursor-pointer hover:bg-blue-50/70 dark:hover:bg-blue-950/40 transition border-b border-slate-100 dark:border-slate-800">
+                    <td class="p-3 font-bold bg-slate-50/80 dark:bg-slate-800/40">${row.aspect}</td>
+                    <td class="p-3">${row.hyper}</td>
+                    <td class="p-3">${row.dm}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+          <div id="table-row-note" class="mt-2 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-xs text-amber-900 dark:text-amber-200 font-semibold">
+            💡 Ingat kunci penting: Tidak semua hiperglikemia berarti DM!
+          </div>
+        </div>
+      `;
+    }
+
+    function highlightTableRow(trEl, noteText) {
+      playSound("click");
+      trEl.parentElement.querySelectorAll("tr").forEach(r => r.classList.remove("bg-blue-100", "dark:bg-blue-900/50"));
+      trEl.classList.add("bg-blue-100", "dark:bg-blue-900/50");
+      const noteEl = document.getElementById("table-row-note");
+      if (noteEl) noteEl.innerHTML = `📌 <b>Sorotan:</b> ${noteText}`;
+    }
+
+    /**
+     * ============================================================================
+     * 8. HALAMAN 3: FLASHCARD 3D (SPACED REPETITION + TTS)
+     * ============================================================================
+     */
+    let fcFilter = "ALL";
+    let fcDeck = [];
+    let fcIndex = 0;
+    let isCardFlipped = false;
+
+    function renderFlashcard() {
+      return `
+        <div class="max-w-xl mx-auto">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h1 class="text-xl sm:text-2xl font-extrabold">🗂️ Flashcard 3D Hafalan</h1>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Ketuk kartu untuk membalik. Kartu "Belum Hafal" muncul lebih sering.</p>
+            </div>
+            <div class="flex gap-1 bg-slate-200/70 dark:bg-slate-800 p-1 rounded-xl text-xs font-bold">
+              <button onclick="setFcFilter('ALL')" class="fc-filter-btn px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-700 shadow text-purple-600 dark:text-purple-300" data-fcf="ALL">Semua</button>
+              <button onclick="setFcFilter('DM')" class="fc-filter-btn px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-400" data-fcf="DM">DM</button>
+              <button onclick="setFcFilter('Hiperglikemia')" class="fc-filter-btn px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-400" data-fcf="Hiperglikemia">Hiperglikemia</button>
+              <button onclick="setFcFilter('HARD')" class="fc-filter-btn px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-400" data-fcf="HARD">Belum Hafal</button>
+            </div>
+          </div>
+
+          <!-- Area Kartu 3D -->
+          <div id="flashcard-stage" class="perspective-1000 w-full h-72 sm:h-80 cursor-pointer mb-5" onclick="flipFlashcard()">
+            <!-- Dirender oleh initFlashcardView -->
+          </div>
+
+          <!-- Kontrol Hafal / Belum Hafal -->
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <button onclick="rateFlashcard(false)" class="py-3.5 px-4 rounded-2xl bg-rose-100 dark:bg-rose-950/70 hover:bg-rose-200 text-rose-700 dark:text-rose-300 font-extrabold text-sm btn-bounce flex items-center justify-center gap-2">
+              <span>😅 Belum Hafal (Ulangi)</span>
+            </button>
+            <button onclick="rateFlashcard(true)" class="py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md shadow-emerald-500/20 btn-bounce flex items-center justify-center gap-2">
+              <span>✅ Sudah Hafal (+10 XP)</span>
+            </button>
+          </div>
+
+          <div id="fc-counter" class="text-center text-xs font-semibold text-slate-500 dark:text-slate-400"></div>
+        </div>
+      `;
+    }
+
+    function initFlashcardView() {
+      buildFcDeck();
+      renderCurrentFlashcard();
+    }
+
+    function setFcFilter(filter) {
+      playSound("click");
+      fcFilter = filter;
+      document.querySelectorAll(".fc-filter-btn").forEach(b => {
+        const active = b.getAttribute("data-fcf") === filter;
+        b.className = active
+          ? "fc-filter-btn px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-700 shadow text-purple-600 dark:text-purple-300"
+          : "fc-filter-btn px-2.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-400";
+      });
+      initFlashcardView();
+    }
+
+    function buildFcDeck() {
+      let pool = MATERI_DATA.flashcards.filter(card => {
+        const weight = userState.flashcardWeights[card.id] || 2;
+        if (fcFilter === "HARD") return weight >= 3;
+        if (fcFilter === "ALL") return true;
+        return card.cat === fcFilter;
+      });
+      if (pool.length === 0) pool = [...MATERI_DATA.flashcards];
+
+      // Gandakan kartu yang "Belum Hafal" (weight 3) agar lebih sering muncul
+      fcDeck = [];
+      pool.forEach(card => {
+        const weight = userState.flashcardWeights[card.id] || 2;
+        const copies = weight >= 3 ? 3 : (weight === 2 ? 2 : 1);
+        for (let i = 0; i < copies; i++) fcDeck.push(card);
+      });
+      // Acak urutan dek
+      fcDeck.sort(() => Math.random() - 0.5);
+      fcIndex = 0;
+      isCardFlipped = false;
+    }
+
+    function renderCurrentFlashcard() {
+      const stage = document.getElementById("flashcard-stage");
+      const counter = document.getElementById("fc-counter");
+      if (!stage || !fcDeck.length) return;
+
+      const card = fcDeck[fcIndex];
+      const weight = userState.flashcardWeights[card.id] || 2;
+      const statusTag = weight >= 3 ? "🔥 Perlu Diulang" : (weight === 1 ? "✅ Hafal" : "🆕 Baru");
+
+      stage.innerHTML = `
+        <div id="fc-inner" class="preserve-3d relative w-full h-full ${isCardFlipped ? 'rotate-y-180' : ''}">
+          <!-- SISI DEPAN (PERTANYAAN) -->
+          <div class="backface-hidden absolute inset-0 rounded-3xl bg-white dark:bg-slate-900 border-2 border-purple-200 dark:border-purple-800/70 p-6 shadow-lg flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300">${card.cat} • ${statusTag}</span>
+              <button type="button" onclick="event.stopPropagation(); speakText(\`${card.q}\`)" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-purple-100 text-base btn-bounce" title="Bacakan Pertanyaan">🔊</button>
+            </div>
+            <div class="text-center my-auto px-2">
+              <span class="text-[11px] uppercase tracking-widest text-slate-400 font-bold block mb-2">Pertanyaan / Konsep</span>
+              <p class="text-lg sm:text-xl font-extrabold text-slate-800 dark:text-slate-100 leading-snug">${card.q}</p>
+            </div>
+            <div class="text-center text-xs font-semibold text-purple-500">👆 Ketuk kartu untuk melihat jawaban</div>
+          </div>
+
+          <!-- SISI BELAKANG (JAWABAN SINGKAT) -->
+          <div class="backface-hidden rotate-y-180 absolute inset-0 rounded-3xl bg-gradient-to-br from-purple-600 to-indigo-700 text-white p-6 shadow-lg flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-white/20">Jawaban Catatan</span>
+              <button type="button" onclick="event.stopPropagation(); speakText(\`${card.a}\`)" class="p-2.5 rounded-xl bg-white/20 hover:bg-white/30 text-base btn-bounce" title="Bacakan Jawaban">🔊</button>
+            </div>
+            <div class="text-center my-auto px-2">
+              <p class="text-sm sm:text-base font-semibold leading-relaxed">${card.a}</p>
+            </div>
+            <div class="text-center text-xs text-purple-200">Pilih "Belum Hafal" atau "Sudah Hafal" di bawah</div>
+          </div>
+        </div>
+      `;
+
+      if (counter) {
+        counter.textContent = `Kartu ${fcIndex + 1} dari ${fcDeck.length} dalam antrean latihan`;
+      }
+    }
+
+    function flipFlashcard() {
+      playSound("swoosh");
+      isCardFlipped = !isCardFlipped;
+      const inner = document.getElementById("fc-inner");
+      if (inner) {
+        inner.classList.toggle("rotate-y-180", isCardFlipped);
+      }
+    }
+
+    function rateFlashcard(isKnown) {
+      const card = fcDeck[fcIndex];
+      if (!card) return;
+      if (isKnown) {
+        playSound("ding");
+        userState.flashcardWeights[card.id] = 1;
+        addXP(10, "Hafal kartu!");
+      } else {
+        playSound("buzz");
+        userState.flashcardWeights[card.id] = 3;
+        showToast("Kartu ditandai Belum Hafal, akan muncul lebih sering!", "warn");
+      }
+      saveState();
+      isCardFlipped = false;
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderCurrentFlashcard();
+    }
+
+    /**
+     * ============================================================================
+     * 9. HALAMAN 4: SIMULASI UJIAN LISAN (FITUR UNGGULAN)
+     * Penguji virtual + TTS + Timer (30/60/90s) + Speech Recognition (id-ID)
+     * + Hint bertahap + Evaluasi kata kunci + Pertanyaan Jebakan + Mode Hot Seat
+     * ============================================================================
+     */
+    let oralConfig = {
+      mode: "normal", // 'normal' | 'hotseat'
+      duration: 60,   // 30 | 60 | 90 detik
+      queue: [],
+      currentIndex: 0,
+      hintLevel: 0,
+      timerInterval: null,
+      timeLeft: 60,
+      hotSeatScores: []
+    };
+
+    let recognition = null;
+    let isRecordingSpeech = false;
+
+    function renderOralExam() {
+      return `
+        <div class="max-w-3xl mx-auto">
+          <!-- Header & Pengaturan Simulasi Ujian Lisan -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm mb-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-600 dark:text-blue-400">Simulasi Ujian Oral</span>
+                <h1 class="text-xl sm:text-2xl font-extrabold">🎙️ Ruang Ujian Lisan Patofisiologi</h1>
+              </div>
+
+              <!-- Pilih Mode: Normal vs Hot Seat -->
+              <div class="flex gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl text-xs font-bold">
+                <button onclick="switchOralMode('normal')" id="btn-mode-normal" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white shadow transition">
+                  🎓 Mode Latihan
+                </button>
+                <button onclick="switchOralMode('hotseat')" id="btn-mode-hotseat" class="px-3.5 py-2 rounded-xl text-slate-600 dark:text-slate-300 transition">
+                  🔥 Hot Seat (5 Soal)
+                </button>
+              </div>
+            </div>
+
+            <!-- Pengaturan Durasi Timer & Info Speech Recognition -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-800 text-xs">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-600 dark:text-slate-300">⏱️ Timer Jawab:</span>
+                ${[30, 60, 90].map(sec => `
+                  <button onclick="setOralDuration(${sec})" data-dur="${sec}" class="dur-btn px-2.5 py-1 rounded-lg font-bold border ${oralConfig.duration===sec ? 'bg-blue-50 dark:bg-blue-950 border-blue-500 text-blue-600 dark:text-blue-300' : 'border-slate-200 dark:border-slate-700 text-slate-500'}">
+                    ${sec} dtk
+                  </button>
+                `).join("")}
+              </div>
+
+              <div id="speech-support-badge" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                Memeriksa dukungan mikrofon...
+              </div>
+            </div>
+          </div>
+
+          <!-- Area Utama Soal & Interaksi Dosen Penguji -->
+          <div id="oral-exam-stage"></div>
+        </div>
+      `;
+    }
+
+    function initOralView() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const badge = document.getElementById("speech-support-badge");
+      if (badge) {
+        if (SpeechRec) {
+          badge.innerHTML = `<span class="text-emerald-600 dark:text-emerald-400 font-bold">🟢 Mic Suara (id-ID) Siap</span>`;
+        } else {
+          badge.innerHTML = `<span class="text-amber-600 dark:text-amber-400 font-bold">⌨️ Mode Ketik Aktif (Mic tidak didukung browser ini)</span>`;
+        }
+      }
+      startOralSession("normal");
+    }
+
+    function switchOralMode(mode) {
+      playSound("click");
+      const btnNorm = document.getElementById("btn-mode-normal");
+      const btnHot = document.getElementById("btn-mode-hotseat");
+      if (btnNorm && btnHot) {
+        btnNorm.className = mode === "normal" ? "px-3.5 py-2 rounded-xl bg-blue-600 text-white shadow transition" : "px-3.5 py-2 rounded-xl text-slate-600 dark:text-slate-300 transition";
+        btnHot.className = mode === "hotseat" ? "px-3.5 py-2 rounded-xl bg-gradient-to-r from-orange-500 to-rose-600 text-white shadow transition" : "px-3.5 py-2 rounded-xl text-slate-600 dark:text-slate-300 transition";
+      }
+      startOralSession(mode);
+    }
+
+    function setOralDuration(sec) {
+      playSound("click");
+      oralConfig.duration = sec;
+      document.querySelectorAll(".dur-btn").forEach(b => {
+        const active = parseInt(b.getAttribute("data-dur")) === sec;
+        b.className = `dur-btn px-2.5 py-1 rounded-lg font-bold border ${active ? 'bg-blue-50 dark:bg-blue-950 border-blue-500 text-blue-600 dark:text-blue-300' : 'border-slate-200 dark:border-slate-700 text-slate-500'}`;
+      });
+      resetOralTimer();
+    }
+
+    function startOralSession(mode) {
+      oralConfig.mode = mode;
+      const shuffled = [...MATERI_DATA.oralQuestions].sort(() => Math.random() - 0.5);
+      oralConfig.queue = mode === "hotseat" ? shuffled.slice(0, 5) : shuffled;
+      oralConfig.currentIndex = 0;
+      oralConfig.hotSeatScores = [];
+      renderCurrentOralQuestion();
+    }
+
+    function renderCurrentOralQuestion() {
+      stopOralTimer();
+      stopSpeechRecognition();
+      oralConfig.hintLevel = 0;
+      oralConfig.timeLeft = oralConfig.duration;
+
+      const qObj = oralConfig.queue[oralConfig.currentIndex];
+      const stage = document.getElementById("oral-exam-stage");
+      if (!stage || !qObj) return;
+
+      const isHotSeat = oralConfig.mode === "hotseat";
+      const progressText = isHotSeat
+        ? `🔥 HOT SEAT: Pertanyaan ${oralConfig.currentIndex + 1} dari 5`
+        : `Soal Lisan ${oralConfig.currentIndex + 1} dari ${oralConfig.queue.length} • ${qObj.category}`;
+
+      stage.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border ${isHotSeat ? 'border-orange-300 dark:border-orange-800' : 'border-slate-200/80 dark:border-slate-800'} p-5 sm:p-7 shadow-md page-enter">
+          <!-- Bar Atas: Progress & Timer -->
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="text-xs font-extrabold px-3 py-1 rounded-full ${isHotSeat ? 'bg-orange-100 dark:bg-orange-950 text-orange-700 dark:text-orange-300' : 'bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300'}">
+              ${progressText}
+            </span>
+            <div id="oral-timer-badge" class="px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 font-mono font-extrabold text-sm text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+              <span>⏳</span>
+              <span id="oral-timer-text">${oralConfig.timeLeft}s</span>
+            </div>
+          </div>
+
+          <!-- Kartu Dosen Penguji Virtual -->
+          <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-slate-800 dark:to-indigo-950/60 border border-blue-100 dark:border-indigo-900/50 mb-5">
+            <!-- Avatar Dosen SVG -->
+            <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-2xl shrink-0 shadow">
+              👩‍⚕️
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-xs font-extrabold text-indigo-700 dark:text-indigo-300">Dosen Penguji Patofisiologi</span>
+                <button onclick="speakText(\`${qObj.question}\`)" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 text-xs font-bold text-indigo-600 dark:text-indigo-300 shadow-sm btn-bounce">
+                  🔊 Dengarkan Soal
+                </button>
+              </div>
+              <p class="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100 leading-snug">
+                "${qObj.question}"
+              </p>
+            </div>
+          </div>
+
+          <!-- Area Hint Bertahap ("Bantu Aku") -->
+          <div id="oral-hint-box" class="hidden mb-4 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-xs sm:text-sm text-amber-950 dark:text-amber-100 space-y-2"></div>
+
+          <!-- Area Input Jawaban Suara + Teks Cadangan -->
+          <div class="mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <label class="text-xs font-bold text-slate-600 dark:text-slate-300">Jawaban Lisan Kamu (Rekam Suara atau Ketik Langsung):</label>
+              <button type="button" id="btn-mic-toggle" onclick="toggleSpeechRecognition()" class="px-4 py-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-md flex items-center gap-2 btn-bounce">
+                <span id="mic-dot">🎙️</span>
+                <span id="mic-btn-label">Mulai Bicara (id-ID)</span>
+              </button>
+            </div>
+
+            <textarea id="oral-answer-input" rows="4" placeholder="Tekan 'Mulai Bicara' untuk menjawab dengan suara, atau ketik jawabanmu di sini..."
+              class="w-full p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none text-sm leading-relaxed transition"></textarea>
+          </div>
+
+          <!-- Tombol Aksi: Bantu Aku & Nilai Jawaban -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button type="button" onclick="showNextOralHint()" id="btn-oral-hint" class="px-4 py-3 rounded-2xl bg-amber-100 dark:bg-amber-950/70 hover:bg-amber-200 text-amber-800 dark:text-amber-300 font-bold text-xs sm:text-sm btn-bounce">
+              💡 Bantu Aku (Hint 1/2)
+            </button>
+
+            <div class="flex gap-2">
+              <button type="button" onclick="nextOralQuestion()" class="px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold text-xs sm:text-sm btn-bounce">
+                Lewati →
+              </button>
+              <button type="button" onclick="evaluateOralAnswer()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-blue-500/25 btn-bounce">
+                ✅ Nilai Jawaban Saya
+              </button>
+            </div>
+          </div>
+
+          <!-- Area Hasil Evaluasi Penguji -->
+          <div id="oral-evaluation-result" class="mt-6 hidden"></div>
+        </div>
+      `;
+
+      // Otomatis bacakan pertanyaan dan jalankan timer
+      speakText(qObj.question);
+      startOralTimer();
+    }
+
+    function startOralTimer() {
+      stopOralTimer();
+      oralConfig.timerInterval = setInterval(() => {
+        oralConfig.timeLeft--;
+        const timerText = document.getElementById("oral-timer-text");
+        const timerBadge = document.getElementById("oral-timer-badge");
+        if (timerText) timerText.textContent = `${oralConfig.timeLeft}s`;
+
+        if (oralConfig.timeLeft <= 10 && oralConfig.timeLeft > 0) {
+          playSound("tick");
+          if (timerBadge) {
+            timerBadge.className = "px-3.5 py-1.5 rounded-full bg-rose-100 dark:bg-rose-950 font-mono font-extrabold text-sm text-rose-600 dark:text-rose-400 flex items-center gap-1.5 animate-pulse";
+          }
+        }
+
+        if (oralConfig.timeLeft <= 0) {
+          stopOralTimer();
+          stopSpeechRecognition();
+          playSound("buzz");
+          showToast("⏰ Waktu habis! Mari kita evaluasi jawabanmu.", "warn");
+          evaluateOralAnswer();
+        }
+      }, 1000);
+    }
+
+    function stopOralTimer() {
+      if (oralConfig.timerInterval) {
+        clearInterval(oralConfig.timerInterval);
+        oralConfig.timerInterval = null;
+      }
+    }
+
+    function resetOralTimer() {
+      oralConfig.timeLeft = oralConfig.duration;
+      const timerText = document.getElementById("oral-timer-text");
+      if (timerText) timerText.textContent = `${oralConfig.timeLeft}s`;
+      startOralTimer();
+    }
+
+    // Web Speech API (Pengenalan Suara Bahasa Indonesia)
+    function toggleSpeechRecognition() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast("Browser kamu belum mendukung Speech Recognition. Silakan ketik jawaban di kolom teks ya!", "warn");
+        document.getElementById("oral-answer-input")?.focus();
+        return;
+      }
+
+      if (isRecordingSpeech) {
+        stopSpeechRecognition();
+        return;
+      }
+
+      try {
+        window.speechSynthesis && window.speechSynthesis.cancel();
+        recognition = new SpeechRec();
+        recognition.lang = "id-ID";
+        recognition.continuous = true;
+        recognition.interimResults = true;
+
+        const inputEl = document.getElementById("oral-answer-input");
+        const initialText = inputEl ? inputEl.value : "";
+
+        recognition.onstart = () => {
+          isRecordingSpeech = true;
+          const btn = document.getElementById("btn-mic-toggle");
+          const lbl = document.getElementById("mic-btn-label");
+          if (btn) btn.classList.add("mic-recording", "bg-red-600");
+          if (lbl) lbl.textContent = "Merekam... (Ketuk Stop)";
+        };
+
+        recognition.onresult = (event) => {
+          let transcript = "";
+          for (let i = 0; i < event.results.length; i++) {
+            transcript += event.results[i][0].transcript;
+          }
+          if (inputEl) {
+            inputEl.value = (initialText ? initialText + " " : "") + transcript;
+          }
+        };
+
+        recognition.onerror = (err) => {
+          stopSpeechRecognition();
+          showToast("Kendala mikrofon (" + err.error + "). Kamu tetap bisa mengetik jawaban.", "warn");
+        };
+
+        recognition.onend = () => {
+          stopSpeechRecognition();
+        };
+
+        recognition.start();
+      } catch (e) {
+        showToast("Gagal memulai mikrofon. Gunakan kolom ketik sebagai alternatif.", "warn");
+      }
+    }
+
+    function stopSpeechRecognition() {
+      isRecordingSpeech = false;
+      if (recognition) {
+        try { recognition.stop(); } catch (e) {}
+        recognition = null;
+      }
+      const btn = document.getElementById("btn-mic-toggle");
+      const lbl = document.getElementById("mic-btn-label");
+      if (btn) btn.classList.remove("mic-recording", "bg-red-600");
+      if (lbl) lbl.textContent = "Mulai Bicara (id-ID)";
+    }
+
+    // Hint Bertahap ("Bantu Aku")
+    function showNextOralHint() {
+      playSound("click");
+      const qObj = oralConfig.queue[oralConfig.currentIndex];
+      const box = document.getElementById("oral-hint-box");
+      const btn = document.getElementById("btn-oral-hint");
+      if (!qObj || !box) return;
+
+      oralConfig.hintLevel++;
+      box.classList.remove("hidden");
+
+      if (oralConfig.hintLevel === 1) {
+        box.innerHTML = `<p><b>💡 Petunjuk 1:</b> ${qObj.hints[0]}</p>`;
+        if (btn) btn.textContent = "💡 Bantu Aku (Hint 2/2)";
+      } else if (oralConfig.hintLevel === 2) {
+        box.innerHTML += `<p><b>💡 Petunjuk 2:</b> ${qObj.hints[1]}</p>`;
+        if (btn) btn.textContent = "🔑 Lihat Jawaban Ideal";
+      } else {
+        box.innerHTML += `<p class="pt-2 border-t border-amber-200 dark:border-amber-800"><b>📖 Kunci Jawaban:</b> ${qObj.idealAnswer}</p>`;
+        if (btn) btn.disabled = true;
+      }
+    }
+
+    // Evaluasi Kata Kunci Jawaban Mahasiswa
+    function evaluateOralAnswer() {
+      stopOralTimer();
+      stopSpeechRecognition();
+
+      const qObj = oralConfig.queue[oralConfig.currentIndex];
+      const rawAns = (document.getElementById("oral-answer-input")?.value || "").trim();
+      const normAns = rawAns.toLowerCase().replace(/beta/g, "β");
+
+      const matched = [];
+      const missed = [];
+
+      qObj.keywords.forEach(kw => {
+        // Cek kecocokan kata kunci utama atau variasi umum
+        const keyLower = kw.word.toLowerCase();
+        const isFound = normAns.includes(keyLower) ||
+          (keyLower === "ffa" && (normAns.includes("asam lemak bebas") || normAns.includes("free fatty"))) ||
+          (keyLower === "sistem imun" && (normAns.includes("autoimun") || normAns.includes("imun"))) ||
+          (keyLower === "insulin wajib" && (normAns.includes("wajib insulin") || normAns.includes("suntik insulin") || normAns.includes("insulin dari luar"))) ||
+          (keyLower === "gaya hidup" && (normAns.includes("pola hidup") || normAns.includes("pola makan"))) ||
+          (keyLower === "setelah makan" && normAns.includes("postprandial"));
+
+        if (isFound) matched.push(kw);
+        else missed.push(kw);
+      });
+
+      const rawPct = Math.round((matched.length / qObj.keywords.length) * 100);
+      // Pengurangan kecil jika memakai hint
+      const penalty = oralConfig.hintLevel * 10;
+      const finalScore = rawAns.length === 0 ? 0 : Math.max(0, rawPct - penalty);
+
+      // Simpan skor topik & statistik
+      userState.oralCompleted++;
+      const prevBest = userState.topicScores[qObj.topicId] || 0;
+      if (finalScore > prevBest) userState.topicScores[qObj.topicId] = finalScore;
+      saveState();
+
+      if (oralConfig.mode === "hotseat") {
+        oralConfig.hotSeatScores.push(finalScore);
+      }
+
+      if (finalScore >= 70) {
+        playSound("ding");
+        triggerConfetti();
+        addXP(35, `Skor Ujian Lisan ${finalScore}%!`);
+      } else {
+        playSound("buzz");
+        addXP(10, "Tetap semangat berlatih!");
+      }
+
+      let dosenComment = "";
+      if (finalScore >= 85) dosenComment = "Luar biasa! Jawabanmu runtut, istilah patofisiologinya tepat, dan sangat siap untuk ujian lisan!";
+      else if (finalScore >= 60) dosenComment = "Bagus! Konsep utamanya sudah kena, tinggal lengkapi beberapa kata kunci yang masih terlewat di bawah ya.";
+      else dosenComment = "Masih perlu diperkuat lagi ya. Coba baca Jawaban Ideal di bawah dan perhatikan kata kunci berwarna merah.";
+
+      const resBox = document.getElementById("oral-evaluation-result");
+      if (!resBox) return;
+      resBox.classList.remove("hidden");
+      resBox.innerHTML = `
+        <div class="p-5 rounded-3xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 page-enter">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-700">
+            <div>
+              <span class="text-xs font-bold uppercase text-slate-400">Hasil Penilaian Penguji</span>
+              <h3 class="text-lg font-extrabold text-slate-800 dark:text-slate-100">${dosenComment}</h3>
+            </div>
+            <div class="px-4 py-2 rounded-2xl font-display font-extrabold text-xl ${finalScore >= 70 ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300' : 'bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300'}">
+              Skor: ${finalScore}%
+            </div>
+          </div>
+
+          <!-- Analisis Kata Kunci (Hijau = Disebut, Merah = Terlewat) -->
+          <div class="my-4">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Evaluasi Kata Kunci Penting:</h4>
+            <div class="flex flex-wrap gap-2">
+              ${matched.map(m => `<span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-200 text-xs font-bold">✅ ${m.label}</span>`).join("")}
+              ${missed.map(m => `<span class="px-3 py-1 rounded-full bg-rose-100 dark:bg-rose-950/80 border border-rose-300 dark:border-rose-700 text-rose-800 dark:text-rose-200 text-xs font-bold">❌ ${m.label}</span>`).join("")}
+            </div>
+          </div>
+
+          <!-- Jawaban Ideal Dosen -->
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-blue-200 dark:border-blue-900/60 mb-4">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-extrabold text-blue-600 dark:text-blue-400">📖 Jawaban Ideal Sesuai Catatan</span>
+              <button onclick="speakText(\`${qObj.idealAnswer}\`)" class="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline">🔊 Bacakan</button>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${qObj.idealAnswer}</p>
+          </div>
+
+          <!-- Pertanyaan Jebakan / Follow-up Khas Dosen -->
+          <div class="p-4 rounded-2xl bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800/60 mb-5">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-purple-700 dark:text-purple-300 block mb-1">⚡ ${qObj.followUpQuestion}</span>
+            <details class="mt-2">
+              <summary class="cursor-pointer text-xs font-bold text-purple-600 dark:text-purple-400 select-none">Klik untuk buka jawaban jebakan →</summary>
+              <p class="mt-2 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed pt-2 border-t border-purple-200/60 dark:border-purple-800/60">
+                ${qObj.followUpAnswer}
+              </p>
+            </details>
+          </div>
+
+          <!-- Tombol Lanjut Pertanyaan Berikutnya -->
+          <div class="flex justify-end">
+            <button onclick="nextOralQuestion()" class="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow btn-bounce">
+              ${oralConfig.mode === 'hotseat' && oralConfig.currentIndex === 4 ? '🏁 Lihat Rekap Hot Seat' : 'Pertanyaan Berikutnya →'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function nextOralQuestion() {
+      playSound("click");
+      if (oralConfig.mode === "hotseat" && oralConfig.currentIndex >= 4) {
+        // Tampilkan rekap selesai Hot Seat
+        userState.hotSeatCompleted++;
+        saveState();
+        triggerConfetti();
+        playSound("levelup");
+        addXP(50, "Menuntaskan Tantangan Hot Seat!");
+
+        const avg = Math.round(oralConfig.hotSeatScores.reduce((a, b) => a + b, 0) / (oralConfig.hotSeatScores.length || 1));
+        const stage = document.getElementById("oral-exam-stage");
+        if (stage) {
+          stage.innerHTML = `
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-orange-300 dark:border-orange-800 p-7 text-center shadow-lg page-enter">
+              <div class="text-5xl mb-3">🔥🏆</div>
+              <h2 class="text-2xl font-extrabold mb-1">Tantangan Hot Seat Selesai!</h2>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Kamu berhasil melewati 5 pertanyaan ujian lisan beruntun!</p>
+              <div class="inline-block px-6 py-3 rounded-2xl bg-orange-100 dark:bg-orange-950 text-orange-700 dark:text-orange-300 font-display font-extrabold text-2xl mb-6">
+                Rata-rata Skor: ${avg}%
+              </div>
+              <div class="flex justify-center gap-3">
+                <button onclick="startOralSession('hotseat')" class="px-5 py-3 rounded-2xl bg-orange-600 text-white font-bold text-sm btn-bounce">Ulangi Hot Seat</button>
+                <button onclick="switchOralMode('normal')" class="px-5 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 font-bold text-sm btn-bounce">Kembali Mode Latihan</button>
+              </div>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      oralConfig.currentIndex = (oralConfig.currentIndex + 1) % oralConfig.queue.length;
+      renderCurrentOralQuestion();
+    }
+
+    /**
+     * ============================================================================
+     * 10. HALAMAN 5: KUIS CEPAT (10 SOAL ACAK + STREAK & COMBO)
+     * ============================================================================
+     */
+    let quizState = {
+      questions: [],
+      index: 0,
+      score: 0,
+      streak: 0,
+      answered: false
+    };
+
+    function renderQuiz() {
+      return `
+        <div class="max-w-2xl mx-auto">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h1 class="text-xl sm:text-2xl font-extrabold">⚡ Kuis Cepat & Combo</h1>
+              <p class="text-xs text-slate-500 dark:text-slate-400">10 soal acak Pilihan Ganda & Benar/Salah dari materi catatan.</p>
+            </div>
+            <div id="quiz-streak-badge" class="px-3.5 py-1.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 font-extrabold text-xs">
+              🔥 Streak: 0
+            </div>
+          </div>
+          <div id="quiz-stage"></div>
+        </div>
+      `;
+    }
+
+    function initQuizView() {
+      const shuffled = [...MATERI_DATA.quizQuestions].sort(() => Math.random() - 0.5).slice(0, 10);
+      quizState = { questions: shuffled, index: 0, score: 0, streak: 0, answered: false };
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const stage = document.getElementById("quiz-stage");
+      const streakBadge = document.getElementById("quiz-streak-badge");
+      if (streakBadge) streakBadge.textContent = `🔥 Streak: ${quizState.streak}`;
+      if (!stage) return;
+
+      if (quizState.index >= quizState.questions.length) {
+        const pct = Math.round((quizState.score / quizState.questions.length) * 100);
+        if (pct >= 70) triggerConfetti();
+        stage.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-7 text-center shadow-md page-enter">
+            <div class="text-5xl mb-3">${pct >= 80 ? '🎉' : '💪'}</div>
+            <h2 class="text-2xl font-extrabold mb-1">Kuis Selesai!</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Kamu menjawab benar ${quizState.score} dari ${quizState.questions.length} soal.</p>
+            <div class="text-3xl font-display font-extrabold text-blue-600 dark:text-blue-400 mb-6">Skor Akhir: ${pct}%</div>
+            <button onclick="initQuizView()" class="px-6 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm shadow btn-bounce">
+              🔄 Main Kuis Lagi
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const item = quizState.questions[quizState.index];
+      quizState.answered = false;
+
+      stage.innerHTML = `
+        <div id="quiz-card" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-7 shadow-sm page-enter">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-400 mb-3">
+            <span>Soal ${quizState.index + 1} / ${quizState.questions.length}</span>
+            <span>${item.type === 'tf' ? 'Benar / Salah' : 'Pilihan Ganda'}</span>
+          </div>
+
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-800 dark:text-slate-100 leading-snug mb-5">${item.q}</h3>
+
+          <div class="space-y-2.5" id="quiz-options">
+            ${item.options.map((opt, idx) => `
+              <button onclick="answerQuiz(${idx})" data-qopt="${idx}"
+                class="w-full text-left p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 hover:border-blue-400 font-semibold text-sm transition btn-bounce flex items-center gap-3">
+                <span class="w-7 h-7 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-xs font-extrabold shrink-0">${String.fromCharCode(65 + idx)}</span>
+                <span>${opt}</span>
+              </button>
+            `).join("")}
+          </div>
+
+          <div id="quiz-explanation" class="hidden mt-5 p-4 rounded-2xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 text-xs sm:text-sm leading-relaxed"></div>
+        </div>
+      `;
+    }
+
+    function answerQuiz(selectedIdx) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+
+      const item = quizState.questions[quizState.index];
+      const isCorrect = selectedIdx === item.correct;
+      const card = document.getElementById("quiz-card");
+
+      document.querySelectorAll("[data-qopt]").forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === item.correct) {
+          btn.className = "w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-100 font-bold text-sm flex items-center gap-3";
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.className = "w-full text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-900 dark:text-rose-100 font-bold text-sm flex items-center gap-3";
+        }
+      });
+
+      if (isCorrect) {
+        playSound("ding");
+        quizState.score++;
+        quizState.streak++;
+        if (quizState.streak > userState.bestStreak) {
+          userState.bestStreak = quizState.streak;
+          saveState();
+        }
+        const bonus = quizState.streak >= 3 ? 15 : 10;
+        addXP(bonus, quizState.streak >= 3 ? `Combo ${quizState.streak}x!` : "Jawaban benar!");
+      } else {
+        playSound("buzz");
+        quizState.streak = 0;
+        if (card) card.classList.add("animate-shake");
+      }
+
+      const streakBadge = document.getElementById("quiz-streak-badge");
+      if (streakBadge) streakBadge.textContent = `🔥 Streak: ${quizState.streak}`;
+
+      const expBox = document.getElementById("quiz-explanation");
+      if (expBox) {
+        expBox.classList.remove("hidden");
+        expBox.innerHTML = `
+          <div class="font-extrabold mb-1 ${isCorrect ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'}">
+            ${isCorrect ? '✅ Tepat Sekali!' : '❌ Kurang Tepat'}
+          </div>
+          <p class="text-slate-700 dark:text-slate-200 mb-3">${item.exp}</p>
+          <button onclick="quizState.index++; renderQuizQuestion()" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs btn-bounce">
+            Soal Berikutnya →
+          </button>
+        `;
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 11. HALAMAN 6: KAMUS ISTILAH KLINIS
+     * ============================================================================
+     */
+    function renderGlossary() {
+      return `
+        <div class="max-w-3xl mx-auto">
+          <div class="mb-5">
+            <h1 class="text-xl sm:text-2xl font-extrabold mb-1">📖 Kamus Istilah Penting</h1>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-4">Seluruh glosarium patofisiologi dari Gambar 1 dan Gambar 2.</p>
+
+            <!-- Kolom Pencarian -->
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+              <input id="glossary-search" type="text" oninput="filterGlossary()" placeholder="Cari istilah (misal: insulin, lipolisis, FFA, glukoneogenesis, postprandial...)"
+                class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:border-blue-500 outline-none text-sm shadow-sm" />
+            </div>
+          </div>
+
+          <div id="glossary-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      `;
+    }
+
+    function filterGlossary() {
+      const q = (document.getElementById("glossary-search")?.value || "").toLowerCase();
+      const listEl = document.getElementById("glossary-list");
+      if (!listEl) return;
+
+      const filtered = MATERI_DATA.glossary.filter(item =>
+        item.term.toLowerCase().includes(q) || item.def.toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-slate-400">Tidak ditemukan istilah yang cocok dengan "${q}".</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => `
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <h3 class="font-extrabold text-base text-blue-700 dark:text-blue-400">${item.term}</h3>
+              <button onclick="speakText(\`${item.term}. ${item.def}\`)" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs btn-bounce" title="Bacakan">🔊</button>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${item.def}</p>
+          </div>
+          <span class="mt-3 inline-block text-[10px] font-bold text-slate-400">${item.category}</span>
+        </div>
+      `).join("");
+    }
+
+    /**
+     * ============================================================================
+     * 12. HALAMAN 7: PROGRES, GAMIFIKASI & ANALISIS TOPIK LEMAH
+     * ============================================================================
+     */
+    function renderProgress() {
+      const lv = getLevelInfo(userState.xp);
+      const pct = Math.round((lv.currentLevelXp / lv.nextLevelXp) * 100);
+
+      // Cari topik yang masih lemah (belum dipelajari atau skor ujian lisan < 70%)
+      const weakTopics = MATERI_DATA.topics.filter(t => {
+        const learned = userState.completedTopics.includes(t.id);
+        const score = userState.topicScores[t.id];
+        return !learned || (score !== undefined && score < 70);
+      }).slice(0, 4);
+
+      return `
+        <div class="max-w-4xl mx-auto space-y-6">
+          <!-- Kartu Ringkasan Level & Statistik -->
+          <div class="p-6 rounded-3xl bg-gradient-to-br from-indigo-600 to-purple-700 text-white shadow-lg">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-200">Status Mahasiswa</span>
+                <h1 class="text-2xl font-extrabold">Level ${lv.level} — ${lv.title}</h1>
+              </div>
+              <div class="text-right">
+                <span class="text-2xl font-display font-extrabold">${userState.xp} XP</span>
+                <span class="block text-xs text-indigo-200">${lv.nextLevelXp - lv.currentLevelXp} XP lagi menuju Level ${lv.level + 1}</span>
+              </div>
+            </div>
+            <div class="w-full h-3 bg-black/25 rounded-full overflow-hidden mb-5">
+              <div class="h-full bg-amber-300 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="p-3 rounded-2xl bg-white/10 backdrop-blur-sm">
+                <div class="text-xl font-extrabold">${userState.completedTopics.length}/${MATERI_DATA.topics.length}</div>
+                <div class="text-[11px] text-indigo-100">Topik Selesai</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-white/10 backdrop-blur-sm">
+                <div class="text-xl font-extrabold">${userState.oralCompleted}</div>
+                <div class="text-[11px] text-indigo-100">Sesi Ujian Lisan</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-white/10 backdrop-blur-sm">
+                <div class="text-xl font-extrabold">${userState.bestStreak}x</div>
+                <div class="text-[11px] text-indigo-100">Rekor Streak Kuis</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Koleksi Lencana (Badges) -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+            <h2 class="text-lg font-extrabold mb-3">🏅 Lencana Pencapaian</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              ${MATERI_DATA.badges.map(b => {
+                const unlocked = b.req(userState);
+                return `
+                  <div class="p-4 rounded-2xl border ${unlocked ? 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-300 dark:border-amber-700' : 'bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 opacity-55'} flex items-center gap-3">
+                    <span class="text-3xl">${unlocked ? b.icon : '🔒'}</span>
+                    <div>
+                      <div class="text-xs font-extrabold">${b.name}</div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400">${b.desc}</div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <!-- Rekomendasi Topik yang Masih Lemah / Perlu Diulang -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+            <h2 class="text-lg font-extrabold mb-1">🎯 Fokus Ulangi Topik Ini</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Topik yang belum selesai dipelajari atau skor ujian lisannya masih di bawah 70%.</p>
+            <div class="space-y-2.5">
+              ${weakTopics.length === 0
+                ? `<p class="text-sm text-emerald-600 font-bold">🎉 Hebat! Semua topik sudah kamu kuasai dengan baik!</p>`
+                : weakTopics.map(t => `
+                  <div class="p-3.5 rounded-2xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200/70 dark:border-rose-900/50 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <span class="text-xl">${t.icon}</span>
+                      <div>
+                        <div class="text-sm font-bold">${t.title}</div>
+                        <div class="text-[11px] text-slate-500 dark:text-slate-400">
+                          ${userState.topicScores[t.id] !== undefined ? `Skor Ujian Lisan terakhir: ${userState.topicScores[t.id]}%` : 'Belum ditandai selesai'}
+                        </div>
+                      </div>
+                    </div>
+                    <button onclick="navigateTo('learn', '${t.id}')" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold shrink-0 btn-bounce">
+                      Ulangi →
+                    </button>
+                  </div>
+                `).join("")
+              }
+            </div>
+          </div>
+
+          <!-- Grafik Bar Progres Per Topik -->
+          <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-lg font-extrabold">📊 Grafik Penguasaan 15 Topik</h2>
+              <button onclick="confirmResetProgress()" class="text-xs text-rose-500 hover:underline font-semibold">Reset Progres</button>
+            </div>
+            <div class="space-y-3">
+              ${MATERI_DATA.topics.map(t => {
+                const learned = userState.completedTopics.includes(t.id);
+                const oralScore = userState.topicScores[t.id] || 0;
+                const mastery = Math.min(100, (learned ? 50 : 0) + Math.round(oralScore * 0.5));
+                return `
+                  <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1">
+                      <span>${t.icon} ${t.title}</span>
+                      <span class="text-slate-500">${mastery}%</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                      <div class="h-full bg-gradient-to-r from-blue-500 to-emerald-500 rounded-full transition-all duration-500" style="width: ${mastery}%"></div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Modal Konfirmasi Reset Tanpa Menggunakan confirm() Bawaan Browser
+    function confirmResetProgress() {
+      const container = document.getElementById("toast-container");
+      const box = document.createElement("div");
+      box.className = "pointer-events-auto p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xl text-center";
+      box.innerHTML = `
+        <p class="text-xs font-bold mb-3">Yakin ingin menghapus semua XP, lencana, dan riwayat belajar?</p>
+        <div class="flex justify-center gap-2">
+          <button id="btn-cancel-reset" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-700 text-xs font-bold">Batal</button>
+          <button id="btn-do-reset" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold">Ya, Reset</button>
+        </div>
+      `;
+      container.appendChild(box);
+      box.querySelector("#btn-cancel-reset").onclick = () => box.remove();
+      box.querySelector("#btn-do-reset").onclick = () => {
+        userState = { ...defaultState, darkMode: userState.darkMode };
+        saveState();
+        box.remove();
+        showToast("Progres berhasil direset ke awal.", "info");
+        navigateTo("progress");
+      };
+    }
+
+    /**
+     * ============================================================================
+     * 13. INISIALISASI APLIKASI SAAT HALAMAN DIMUAT
+     * ============================================================================
+     */
+    window.onload = function () {
+      applyTheme();
+      updateHeaderStats();
+      navigateTo("home");
+      // Muat daftar suara TTS lebih awal
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.getVoices();
+      }
+    };
+  </script>
+</body>
+</html>
